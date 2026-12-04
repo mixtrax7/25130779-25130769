@@ -18,6 +18,8 @@ public class FormMenu extends javax.swing.JFrame {
     public FormMenu() {
         initComponents();
     }
+    
+    //AHH almost almost
 
     /**
      * This method is called from within the constructor to initialize the form.
