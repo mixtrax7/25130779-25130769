@@ -20,6 +20,7 @@ public class FormMenu extends javax.swing.JFrame {
     }
     
     //AHH almost almost
+    //Alee is a stupid bitch ass nigga
 
     /**
      * This method is called from within the constructor to initialize the form.
