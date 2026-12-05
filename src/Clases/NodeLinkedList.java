@@ -4,14 +4,14 @@
  */
 package Clases;
 
-public class Node <T>{
+public class NodeLinkedList <T>{
     
     //atributosz
     private T data;
-    private Node link;
+    private NodeLinkedList link;
     
     //constructors
-    public Node (T _data){
+    public NodeLinkedList (T _data){
         this.data = _data;
         this.link = null;
     }
@@ -26,11 +26,11 @@ public class Node <T>{
         this.data = data;
     }
 
-    public Node getLink() {
+    public NodeLinkedList getLink() {
         return link;
     }
 
-    public void setLink(Node link) {
+    public void setLink(NodeLinkedList link) {
         this.link = link;
     }
     

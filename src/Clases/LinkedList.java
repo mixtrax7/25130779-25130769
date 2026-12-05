@@ -13,8 +13,8 @@ import javax.swing.JOptionPane;
 public class LinkedList<T> {
 
     //atributos
-    private Node head;
-    private Node tail;
+    private NodeLinkedList head;
+    private NodeLinkedList tail;
 
     //constructors
     public LinkedList() {
@@ -23,19 +23,19 @@ public class LinkedList<T> {
     }
 
     //methods get and set
-    public Node getHead() {
+    public NodeLinkedList getHead() {
         return head;
     }
 
-    public void setHead(Node head) {
+    public void setHead(NodeLinkedList head) {
         this.head = head;
     }
 
-    public Node getTail() {
+    public NodeLinkedList getTail() {
         return tail;
     }
 
-    public void setTail(Node tail) {
+    public void setTail(NodeLinkedList tail) {
         this.tail = tail;
     }
 
@@ -53,12 +53,12 @@ public class LinkedList<T> {
     public void leftInsert(T data) {
 
         if (isEmpty()) {
-            Node oNew = new Node(data);
+            NodeLinkedList oNew = new NodeLinkedList(data);
             this.tail = oNew;
             this.head = oNew;
 
         } else {
-            Node oNew = new Node(data);
+            NodeLinkedList oNew = new NodeLinkedList(data);
             //link
             oNew.setLink(this.head);
             this.head = oNew;
@@ -68,12 +68,12 @@ public class LinkedList<T> {
     public void rightInsert(T data) {
 
         if (isEmpty()) {
-            Node oNew = new Node(data);
+            NodeLinkedList oNew = new NodeLinkedList(data);
             this.tail = oNew;
             this.head = oNew;
 
         } else {
-            Node oNew = new Node(data);
+            NodeLinkedList oNew = new NodeLinkedList(data);
             this.tail.setLink(oNew);
             this.tail = oNew;
 
@@ -112,7 +112,7 @@ public class LinkedList<T> {
                 this.head = null;
                 this.tail = null;
             } else {
-                Node aux = this.head;
+                NodeLinkedList aux = this.head;
 
                 //ciclo para rcorrer la lista yq ueda un nodo antes del nodo tail
                 while (aux.getLink() != this.tail) {
@@ -139,7 +139,7 @@ public class LinkedList<T> {
         int cont = 0;
 
         if (!isEmpty()) {
-            Node aux = this.head;
+            NodeLinkedList aux = this.head;
             cont = 0;
 
             while (aux != null) {
