@@ -8,9 +8,8 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author  Alejandra Betancourt Jimenez 25130769
+ * @author Alejandra Betancourt Jimenez 25130769
  */
-
 public class Stack<T> {
 
     //atributes
@@ -60,25 +59,37 @@ public class Stack<T> {
     public void push(T object) {
 
         if (!isFull()) {
-            
-            array[++top]= object;
-            
-        }else{
+
+            array[++top] = object;
+
+        } else {
             System.out.println("Stack's full");
         }
     }
-    
-    public T pop(){
-        
-        T ret= null;
-        
+
+    public T pop() {
+
+        T ret = null;
+
         if (!isEmpty()) {
             //primero guardo y luego decremento
-            ret= array[top--];
-            
-        }else{
+            ret = array[top--];
+
+        } else {
             System.out.println("Stack's empty");
         }
         return ret;
     }
+
+    public T showTop() {
+        T elem = null;
+        if (!isEmpty()) {
+            elem = pop();
+            push(elem);
+        } else {
+            JOptionPane.showMessageDialog(null, "Stack's empty");
+        }
+        return elem;
+    }
+
 }
