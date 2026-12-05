@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Forms;
-// 5TO FORM
+// 1ER FORM
 
 import Clases.Sistema;
 import Clases.Solicitud;
@@ -40,26 +40,22 @@ public class formBusqueda extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jCBPendientes = new javax.swing.JTextField();
-        jCBEnAtencion = new javax.swing.JComboBox<>();
+        jButLimpiar = new javax.swing.JButton();
+        jTFBuscar = new javax.swing.JTextField();
+        jCBBuscarPor = new javax.swing.JComboBox<>();
+        jCBOrdenarPor = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jButIniciar = new javax.swing.JButton();
-        jButShell = new javax.swing.JButton();
-        jButQuick = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTASolucion = new javax.swing.JTextArea();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
-        jLabel7 = new javax.swing.JLabel();
+        jTabResultados = new javax.swing.JTable();
+        jButBuscar = new javax.swing.JButton();
+        jButShell = new javax.swing.JButton();
+        jButQuicl = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMIRM5 = new javax.swing.JMenuItem();
-        jMISP5 = new javax.swing.JMenuItem();
+        jMIRegresarMenu = new javax.swing.JMenuItem();
+        jMISalirPrograma = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -68,170 +64,169 @@ public class formBusqueda extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(106, 106, 140));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jCBEnAtencion.setMaximumRowCount(10);
+        jButLimpiar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButLimpiar.setText("LIMPIAR");
+        jButLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButLimpiarActionPerformed(evt);
+            }
+        });
+
+        jCBBuscarPor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Folio (secuencial)", "Folio (binaria)", "Nombre", "Tipo de problema" }));
+
+        jCBOrdenarPor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Folio", "Nombre", "Prioridad" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel1.setText("Solicitud pendiente:");
+        jLabel1.setText("Folio o nombre a buscar:");
 
         jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel4.setText("Solicitud en atención:");
+        jLabel4.setText("Buscar por:");
 
         jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel5.setText("Solución:");
+        jLabel5.setText("Ordenar por:");
 
-        jLabel6.setFont(new java.awt.Font("Swis721 BT", 1, 18)); // NOI18N
-        jLabel6.setText("SOLICITUDES RESUELTAS:");
+        jTabResultados.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA", "ESTADO"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
 
-        jButIniciar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButIniciar.setText("INICIAR");
-        jButIniciar.addActionListener(new java.awt.event.ActionListener() {
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTabResultados.setShowGrid(true);
+        jScrollPane1.setViewportView(jTabResultados);
+        if (jTabResultados.getColumnModel().getColumnCount() > 0) {
+            jTabResultados.getColumnModel().getColumn(2).setMinWidth(200);
+            jTabResultados.getColumnModel().getColumn(2).setPreferredWidth(200);
+            jTabResultados.getColumnModel().getColumn(2).setMaxWidth(200);
+            jTabResultados.getColumnModel().getColumn(5).setMinWidth(120);
+            jTabResultados.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTabResultados.getColumnModel().getColumn(5).setMaxWidth(120);
+        }
+
+        jButBuscar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButBuscar.setText("BUSCAR");
+        jButBuscar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButIniciarActionPerformed(evt);
+                jButBuscarActionPerformed(evt);
             }
         });
 
         jButShell.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButShell.setText("RESOLVER SOLCITUD");
+        jButShell.setText("SHELL");
         jButShell.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButShellActionPerformed(evt);
             }
         });
 
-        jButQuick.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButQuick.setText("RECORRER LISTA");
-        jButQuick.addActionListener(new java.awt.event.ActionListener() {
+        jButQuicl.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButQuicl.setText("QUICK");
+        jButQuicl.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButQuickActionPerformed(evt);
+                jButQuiclActionPerformed(evt);
             }
         });
-
-        jTASolucion.setColumns(20);
-        jTASolucion.setRows(5);
-        jScrollPane2.setViewportView(jTASolucion);
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
-
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane3.setViewportView(jTable2);
-
-        jLabel7.setFont(new java.awt.Font("Swis721 BT", 1, 18)); // NOI18N
-        jLabel7.setText("LISTAS ENLAZADAS:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel5)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jCBOrdenarPor, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel1)
+                                        .addGap(52, 52, 52))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel4)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jCBBuscarPor, 0, 176, Short.MAX_VALUE)
+                                    .addComponent(jTFBuscar)))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(21, 21, 21)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addGroup(jPanel1Layout.createSequentialGroup()
-                                            .addGap(73, 73, 73)
-                                            .addComponent(jButShell))
-                                        .addComponent(jCBEnAtencion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jCBPendientes))
-                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jButQuick, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(248, 248, 248)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(176, 176, 176)
-                        .addComponent(jButIniciar, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel7)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 698, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 698, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel6)))
+                            .addComponent(jButShell, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButQuicl, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jButLimpiar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButBuscar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTFBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jCBBuscarPor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
+                    .addComponent(jCBOrdenarPor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(jCBPendientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButQuicl)
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(jCBEnAtencion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButIniciar)
+                        .addComponent(jButShell))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButBuscar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButShell)
-                            .addComponent(jButQuick))
-                        .addGap(18, 18, 18))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())))
+                        .addComponent(jButLimpiar)))
+                .addGap(129, 129, 129))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(18, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
         );
 
         jMenu1.setText("MENÚ");
 
-        jMIRM5.setText("REGRESAR AL MENÚ ");
-        jMIRM5.addActionListener(new java.awt.event.ActionListener() {
+        jMIRegresarMenu.setText("REGRESAR AL MENÚ");
+        jMIRegresarMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMIRM5ActionPerformed(evt);
+                jMIRegresarMenuActionPerformed(evt);
             }
         });
-        jMenu1.add(jMIRM5);
+        jMenu1.add(jMIRegresarMenu);
 
-        jMISP5.setText("SALIR DEL PROGRAMA");
-        jMISP5.addActionListener(new java.awt.event.ActionListener() {
+        jMISalirPrograma.setText("SALIR DEL PROGRAMA");
+        jMISalirPrograma.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMISP5ActionPerformed(evt);
+                jMISalirProgramaActionPerformed(evt);
             }
         });
-        jMenu1.add(jMISP5);
+        jMenu1.add(jMISalirPrograma);
 
         jMenuBar1.add(jMenu1);
 
@@ -241,7 +236,10 @@ public class formBusqueda extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -251,27 +249,43 @@ public class formBusqueda extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        this.jTFBuscar.setText("");
+        oFM.oSis.mostrarTabla(this.jTabResultados);
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         oFM.oSis.mostrarTabla(this.jTabResultados);
     }//GEN-LAST:event_formWindowActivated
 
-    private void jButIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButIniciarActionPerformed
+    private void jMISalirProgramaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISalirProgramaActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISalirProgramaActionPerformed
+
+    private void jMIRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarMenuActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRegresarMenuActionPerformed
+
+    private void jButBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarActionPerformed
         try {
             if (oFM.oSis.getCont() == 0) {
                 JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
                 return;
             }
-            String dato = this.jCBPendientes.getText();
+            String dato = this.jTFBuscar.getText();
             if (dato.isEmpty()) {
                 JOptionPane.showMessageDialog(rootPane, "Escribe el dato que quieres buscar");
                 return;
             }
 
-            int opc = this.jCBEnAtencion.getSelectedIndex();
+            int opc = this.jCBBuscarPor.getSelectedIndex();
             Solicitud[] res;
 
             if (opc == 0 || opc == 1) {
-                //los folios son enteros si no salta NumberFormatException
+                //los folios son enteros, si no salta NumberFormatException
                 int folio = Integer.parseInt(dato);
                 int pos;
 
@@ -280,7 +294,8 @@ public class formBusqueda extends javax.swing.JFrame {
                 } else {
                     //la binaria solo funciona con el arreglo ordenado por folio
                     if (!oFM.oSis.ordenadoPorFolio()) {
-                        JOptionPane.showMessageDialog(rootPane, "Para la busqueda binaria primero ordena por folio (Shell Sort o Quick Sort)");
+                        JOptionPane.showMessageDialog(rootPane, "Para la busqueda binaria "
+                                + "primero ordena por folio (Shell Sort o Quick Sort)");
                         return;
                     }
                     pos = oFM.oSis.buscarFolioBinaria(folio);
@@ -293,7 +308,7 @@ public class formBusqueda extends javax.swing.JFrame {
                     res[0] = oFM.oSis.getArreglo()[pos];
                 }
             } else {
-                //opc 2 = nombre opc 3 = tipo 
+                //opc 2 = nombre (criterio 1), opc 3 = tipo (criterio 2)
                 res = oFM.oSis.buscarTextoSecuencial(opc - 1, dato);
             }
 
@@ -307,10 +322,9 @@ public class formBusqueda extends javax.swing.JFrame {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelve a intentar");
         }
-    }//GEN-LAST:event_jButIniciarActionPerformed
+    }//GEN-LAST:event_jButBuscarActionPerformed
 
     private void jButShellActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButShellActionPerformed
-        
         if (oFM.oSis.getCont() < 2) {
             JOptionPane.showMessageDialog(rootPane, "Se necesitan al menos 2 solicitudes para ordenar");
             return;
@@ -319,11 +333,9 @@ public class formBusqueda extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabResultados);
         JOptionPane.showMessageDialog(rootPane, "Ordenado con Shell Sort por "
                 + this.jCBOrdenarPor.getSelectedItem());
-
     }//GEN-LAST:event_jButShellActionPerformed
 
-    private void jButQuickActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuickActionPerformed
-        
+    private void jButQuiclActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuiclActionPerformed
         if (oFM.oSis.getCont() < 2) {
             JOptionPane.showMessageDialog(rootPane, "Se necesitan al menos 2 solicitudes para ordenar");
             return;
@@ -332,19 +344,7 @@ public class formBusqueda extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabResultados);
         JOptionPane.showMessageDialog(rootPane, "Ordenado con Quick Sort por "
                 + this.jCBOrdenarPor.getSelectedItem());
-        
-    }//GEN-LAST:event_jButQuickActionPerformed
-
-    private void jMIRM5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM5ActionPerformed
-        this.dispose();
-    }//GEN-LAST:event_jMIRM5ActionPerformed
-
-    private void jMISP5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP5ActionPerformed
-        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
-        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
-            System.exit(0);
-        }
-    }//GEN-LAST:event_jMISP5ActionPerformed
+    }//GEN-LAST:event_jButQuiclActionPerformed
 
     /**
      * @param args the command line arguments
@@ -372,26 +372,22 @@ public class formBusqueda extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButIniciar;
-    private javax.swing.JButton jButQuick;
+    private javax.swing.JButton jButBuscar;
+    private javax.swing.JButton jButLimpiar;
+    private javax.swing.JButton jButQuicl;
     private javax.swing.JButton jButShell;
-    private javax.swing.JComboBox<String> jCBEnAtencion;
-    private javax.swing.JTextField jCBPendientes;
+    private javax.swing.JComboBox<String> jCBBuscarPor;
+    private javax.swing.JComboBox<String> jCBOrdenarPor;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JMenuItem jMIRM5;
-    private javax.swing.JMenuItem jMISP5;
+    private javax.swing.JMenuItem jMIRegresarMenu;
+    private javax.swing.JMenuItem jMISalirPrograma;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JTextArea jTASolucion;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
+    private javax.swing.JTextField jTFBuscar;
+    private javax.swing.JTable jTabResultados;
     // End of variables declaration//GEN-END:variables
 }
