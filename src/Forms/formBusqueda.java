@@ -52,6 +52,10 @@ public class formBusqueda extends javax.swing.JFrame {
         jButBuscar = new javax.swing.JButton();
         jButShell = new javax.swing.JButton();
         jButQuick = new javax.swing.JButton();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMIRM5 = new javax.swing.JMenuItem();
+        jMISP5 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -171,7 +175,7 @@ public class formBusqueda extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(41, Short.MAX_VALUE))
+                .addContainerGap(18, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(42, 42, 42)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -194,6 +198,28 @@ public class formBusqueda extends javax.swing.JFrame {
                 .addComponent(jButLimpiar)
                 .addGap(40, 40, 40))
         );
+
+        jMenu1.setText("MENÚ");
+
+        jMIRM5.setText("REGRESAR AL MENÚ ");
+        jMIRM5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMIRM5ActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMIRM5);
+
+        jMISP5.setText("SALIR DEL PROGRAMA");
+        jMISP5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMISP5ActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMISP5);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -303,6 +329,17 @@ public class formBusqueda extends javax.swing.JFrame {
         
     }//GEN-LAST:event_jButQuickActionPerformed
 
+    private void jMIRM5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM5ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRM5ActionPerformed
+
+    private void jMISP5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP5ActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISP5ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -338,6 +375,10 @@ public class formBusqueda extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenuItem jMIRM5;
+    private javax.swing.JMenuItem jMISP5;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFBuscar;
