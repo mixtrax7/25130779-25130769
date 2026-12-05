@@ -103,6 +103,7 @@ public class formArray extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 51));
         jLabel6.setText("DEPARTAMENTO:");
 
         jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
@@ -134,23 +135,29 @@ public class formArray extends javax.swing.JFrame {
         jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 51));
         jLabel1.setText("FOLIO:");
 
         jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Sistemas", "Contabilidad", "Recursos Humanos", "Direccion", "Ventas" }));
 
         jLabel2.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 51));
         jLabel2.setText("DESCRIPCIÓN:");
 
         jLabel7.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 51));
         jLabel7.setText("FECHA:");
 
         jLabel3.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 51));
         jLabel3.setText("NOMBRE:");
 
         jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 51));
         jLabel4.setText("TIPO DE PROBLEMA:");
 
         jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 51));
         jLabel5.setText("PRIORIDAD:");
 
         jTabSolicitudes.setModel(new javax.swing.table.DefaultTableModel(

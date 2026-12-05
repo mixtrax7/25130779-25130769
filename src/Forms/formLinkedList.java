@@ -76,7 +76,7 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(96, 96, 144));
+        jPanel1.setBackground(new java.awt.Color(152, 152, 214));
 
         jButRecorrer.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButRecorrer.setText("RECORRER LISTA");
@@ -123,21 +123,26 @@ public class formLinkedList extends javax.swing.JFrame {
         jScrollPane3.setViewportView(jTabLista);
 
         jLabel7.setFont(new java.awt.Font("Swis721 BT", 1, 18)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 51));
         jLabel7.setText("LISTA ENLAZADA (HISTORIAL DE RESUELTAS):");
 
         jCBEnAtencion.setMaximumRowCount(10);
         jCBEnAtencion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 51));
         jLabel1.setText("SOLICITUD PENDIENTE:");
 
         jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 51));
         jLabel4.setText("SOLICITUD EN ATENCIÓN:");
 
         jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 51));
         jLabel5.setText("SOLUCIÓN:");
 
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 1, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 51));
         jLabel6.setText("SOLICITUDES RESUELTAS:");
 
         jButIniciar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N

@@ -75,9 +75,10 @@ public class formPila extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(147, 147, 192));
+        jPanel1.setBackground(new java.awt.Color(152, 152, 214));
 
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 51));
         jLabel6.setText("HISTORIAL (DE LAS MÁS RECIENTE A LA MÁS ANTIGUA):");
 
         jBApilar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
@@ -111,12 +112,15 @@ public class formPila extends javax.swing.JFrame {
         jCBFolio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 51));
         jLabel1.setText("OPERACIÓN:");
 
         jLabel2.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 51));
         jLabel2.setText("TOPE DE LA PILA:");
 
         jLabel3.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 51));
         jLabel3.setText("SOLICITUD:");
 
         jTPila.setModel(new javax.swing.table.DefaultTableModel(
