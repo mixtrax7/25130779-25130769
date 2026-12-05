@@ -68,9 +68,9 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel6.setText("DEPARTAMENTO:");
 
-        jCBTipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "hardware", "software", "red", "otro" }));
+        jCBTipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
 
-        jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "alta", "media", "baja" }));
+        jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
         jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí" }));
 
@@ -87,8 +87,24 @@ public class formRegistro extends javax.swing.JFrame {
             new String [] {
                 "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTabRegistro.setShowGrid(true);
+        jTabRegistro.setShowHorizontalLines(true);
+        jTabRegistro.setShowVerticalLines(true);
         jScrollPane1.setViewportView(jTabRegistro);
+        if (jTabRegistro.getColumnModel().getColumnCount() > 0) {
+            jTabRegistro.getColumnModel().getColumn(5).setMinWidth(100);
+            jTabRegistro.getColumnModel().getColumn(5).setPreferredWidth(100);
+            jTabRegistro.getColumnModel().getColumn(5).setMaxWidth(100);
+        }
 
         jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButRegistrar.setText("REGISTRAR");
