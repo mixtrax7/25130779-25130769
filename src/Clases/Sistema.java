@@ -283,7 +283,7 @@ public class Sistema {
         return oSol;
     }
 
-    //ve el frente sin sacarlo (rotando la cola completa)
+    //ve el frente sin sacarlo rotando la cola completa
     public Solicitud siguienteCola() {
         if (oCola.isEmpty()) {
             JOptionPane.showMessageDialog(null, "La cola esta vacia");
@@ -301,7 +301,7 @@ public class Sistema {
         return oFrente;
     }
 
-    //copia la cola a un arreglo (frente en la posicion 0) sin perder el orden
+    //copia la cola a un arreglo frente en la posicion 0) sin perder el orden
     private Solicitud[] colaAArreglo() {
         int n = oCola.size();
         Solicitud[] arr = new Solicitud[n];
@@ -355,8 +355,7 @@ public class Sistema {
     //llena el combo con folio nombre de las solicitudes de ese estado
     public void llenarComboPorEstado(JComboBox oJCB, String estado) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
-
-        oModelo.addElement("---------");
+        oModelo.addElement("Seleccione aquí");
         for (int i = 0; i < cont; i++) {
             if (arreglo[i].getEstado().equals(estado) && !arreglo[i].isEnCola()) {
                 oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());

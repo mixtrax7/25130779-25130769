@@ -126,6 +126,7 @@ public class formLinkedList extends javax.swing.JFrame {
         jLabel7.setText("LISTA ENLAZADA (HISTORIAL DE RESUELTAS):");
 
         jCBEnAtencion.setMaximumRowCount(10);
+        jCBEnAtencion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel1.setText("SOLICITUD PENDIENTE:");
@@ -156,6 +157,7 @@ public class formLinkedList extends javax.swing.JFrame {
         });
 
         jCBPendientes.setMaximumRowCount(10);
+        jCBPendientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -280,8 +282,6 @@ public class formLinkedList extends javax.swing.JFrame {
     private void jButRecorrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRecorrerActionPerformed
         //cada clic avanza un nodo y muestra su solucion en el JTextArea
         oFM.oSis.recorrerLista(this.jTabLista, this.jTASolucion);
-       
-
     }//GEN-LAST:event_jButRecorrerActionPerformed
 
     private void jButIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButIniciarActionPerformed
@@ -297,7 +297,6 @@ public class formLinkedList extends javax.swing.JFrame {
             this.jTASolucion.setText("");
             this.actualizar();
         }
-       
     }//GEN-LAST:event_jButResolverActionPerformed
 
     /**
