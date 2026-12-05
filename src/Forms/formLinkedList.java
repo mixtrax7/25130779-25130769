@@ -119,13 +119,13 @@ public class formLinkedList extends javax.swing.JFrame {
         jCBEnAtencion.setMaximumRowCount(10);
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel1.setText("Solicitud pendiente:");
+        jLabel1.setText("SOLICITUD PENDIENTE:");
 
         jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel4.setText("Solicitud en atención:");
+        jLabel4.setText("SOLICITUD EN ATENCIÓN:");
 
         jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel5.setText("Solución:");
+        jLabel5.setText("SOLUCIÓN:");
 
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 1, 18)); // NOI18N
         jLabel6.setText("SOLICITUDES RESUELTAS:");

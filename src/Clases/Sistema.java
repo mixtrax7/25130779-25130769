@@ -10,6 +10,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
 /**
  *
  * @author Andre
@@ -207,7 +208,7 @@ public class Sistema {
         this.registrar(new Solicitud(104, "Pedro Mora", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "04/12/2026"));
     }
 
-     //MODULO 3: ATENCION Y SEGUIMIENTO
+     //MODULO 3 ATENCION Y SEGUIMIENTO
     //regresa la solicitud que esta en la posicion pos del combo (la 1 es la primera) con ese estado
     //solo cuenta las que no estan en la cola
     private Solicitud solicitudDelCombo(String estado, int pos) {
@@ -372,6 +373,109 @@ public class Sistema {
             oModelo.setValueAt(oSol.getFecha(), i, 5);
             aux = aux.getLink();
             i++;
+        }
+    }
+    
+    //MODULO 4 HISTORIAL DE OPERACIONES
+    
+    //llena el combo con folio - nombre de todas las solicitudes del arreglo
+    public void llenarComboFolios(JComboBox oJCB) {
+        DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
+
+        oModelo.addElement("---------");
+        for (int i = 0; i < cont; i++) {
+            oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());
+        }
+        oJCB.setModel(oModelo);
+    }
+
+    //tipo es el getSelectedIndex() del combo de operaciones (1 registro, 2 inicio, 3 resolucion)
+    //posFolio es el getSelectedIndex() del combo de folios
+    public boolean apilarManual(int tipo, int posFolio) {
+        if (tipo <= 0) {
+            JOptionPane.showMessageDialog(null, "Selecciona el tipo de operacion");
+            return false;
+        }
+        if (posFolio <= 0) {
+            JOptionPane.showMessageDialog(null, "Selecciona una solicitud");
+            return false;
+        }
+        if (pilaOperaciones.isFull()) {
+            JOptionPane.showMessageDialog(null, "La pila esta llena, desapila una operacion primero");
+            return false;
+        }
+
+        //el item 1 del combo es la posicion 0 del arreglo 
+        Solicitud oSol = arreglo[posFolio - 1];
+        String operacion;
+
+        if (tipo == 1) {
+            operacion = "Registro - Folio " + oSol.getFolio();
+        } else if (tipo == 2) {
+            operacion = "Inicio de atencion - Folio " + oSol.getFolio();
+        } else {
+            operacion = "Resolucion - Folio " + oSol.getFolio();
+        }
+
+        pilaOperaciones.push(operacion);
+        JOptionPane.showMessageDialog(null, "Operacion apilada: " + operacion);
+        return true;
+    }
+
+    //saca el tope de la pila, solo se quita del historial, los datos de las solicitudes no cambian
+    public boolean desapilarOperacion() {
+        if (pilaOperaciones.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La pila esta vacia, no hay operaciones por recuperar");
+            return false;
+        }
+        String operacion = pilaOperaciones.pop();
+        JOptionPane.showMessageDialog(null, "Operacion recuperada: " + operacion
+                + "\nSolo se quito del historial, los datos del sistema no cambian");
+        return true;
+    }
+
+    //muestra el tope sin sacarlo
+    public void consultarTope() {
+        if (pilaOperaciones.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La pila esta vacia");
+        } else {
+            String operacion = pilaOperaciones.showTop();
+            JOptionPane.showMessageDialog(null, "Ultima operacion: " + operacion);
+        }
+    }
+
+    //dibuja la pila en la tabla (fila 0 = tope), llena el area y el campo del tope
+    //se saca todo a una pila auxiliar y despues se regresa, asi la pila queda igual
+    public void mostrarPila(JTable tabla, JTextArea area, JTextField tfTope) {
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        int total = pilaOperaciones.getTop() + 1;
+        oModelo.setRowCount(total);
+        area.setText("");
+        tfTope.setText("Pila vacia");
+
+        Stack<String> aux = new Stack(total);
+        int i = 0;
+
+        //pop saca primero el tope, o sea de la mas reciente a la mas antigua
+        while (!pilaOperaciones.isEmpty()) {
+            String operacion = pilaOperaciones.pop();
+
+            if (i == 0) {
+                oModelo.setValueAt("TOPE ->", i, 0);
+                tfTope.setText(operacion);
+            } else {
+                oModelo.setValueAt("", i, 0);
+            }
+            oModelo.setValueAt(operacion, i, 1);
+            area.append((i + 1) + ". " + operacion + "\n");
+
+            aux.push(operacion);
+            i++;
+        }
+
+        //la auxiliar tiene la mas antigua arriba, al regresarlas queda el mismo orden de antes
+        while (!aux.isEmpty()) {
+            pilaOperaciones.push(aux.pop());
         }
     }
     
