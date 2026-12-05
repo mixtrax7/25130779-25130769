@@ -54,9 +54,14 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTabRegistro = new javax.swing.JTable();
+        jTabSolicitudes = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
@@ -65,12 +70,27 @@ public class formRegistro extends javax.swing.JFrame {
 
         jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButRegistrar.setText("REGISTRAR");
+        jButRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButRegistrarActionPerformed(evt);
+            }
+        });
 
         jButConsultar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButConsultar.setText("CONSULTAR");
+        jButConsultar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButConsultarActionPerformed(evt);
+            }
+        });
 
         jButLimpiar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButLimpiar.setText("LIMPIAR");
+        jButLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButLimpiarActionPerformed(evt);
+            }
+        });
 
         jCBTipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
 
@@ -96,7 +116,7 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel5.setText("PRIORIDAD:");
 
-        jTabRegistro.setModel(new javax.swing.table.DefaultTableModel(
+        jTabSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
@@ -115,17 +135,17 @@ public class formRegistro extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTabRegistro.setShowGrid(true);
-        jTabRegistro.setShowHorizontalLines(true);
-        jTabRegistro.setShowVerticalLines(true);
-        jScrollPane1.setViewportView(jTabRegistro);
-        if (jTabRegistro.getColumnModel().getColumnCount() > 0) {
-            jTabRegistro.getColumnModel().getColumn(2).setMinWidth(150);
-            jTabRegistro.getColumnModel().getColumn(2).setPreferredWidth(150);
-            jTabRegistro.getColumnModel().getColumn(2).setMaxWidth(150);
-            jTabRegistro.getColumnModel().getColumn(5).setMinWidth(120);
-            jTabRegistro.getColumnModel().getColumn(5).setPreferredWidth(120);
-            jTabRegistro.getColumnModel().getColumn(5).setMaxWidth(120);
+        jTabSolicitudes.setShowGrid(true);
+        jTabSolicitudes.setShowHorizontalLines(true);
+        jTabSolicitudes.setShowVerticalLines(true);
+        jScrollPane1.setViewportView(jTabSolicitudes);
+        if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
+            jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(5).setMinWidth(120);
+            jTabSolicitudes.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTabSolicitudes.getColumnModel().getColumn(5).setMaxWidth(120);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -162,7 +182,7 @@ public class formRegistro extends javax.swing.JFrame {
                             .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(64, 64, 64)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 730, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -225,6 +245,22 @@ public class formRegistro extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegistrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButRegistrarActionPerformed
+
+    private void jButConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsultarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButConsultarActionPerformed
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        // TODO add your handling code here:
+    }//GEN-LAST:event_formWindowActivated
+
     /**
      * @param args the command line arguments
      */
@@ -270,6 +306,6 @@ public class formRegistro extends javax.swing.JFrame {
     private javax.swing.JTextField jTFFecha;
     private javax.swing.JTextField jTFFolio;
     private javax.swing.JTextField jTFNombre;
-    private javax.swing.JTable jTabRegistro;
+    private javax.swing.JTable jTabSolicitudes;
     // End of variables declaration//GEN-END:variables
 }

@@ -190,7 +190,7 @@ public class Sistema {
         }
     }
 
-    //datos de prueba (folios desordenados a proposito para probar los ordenamientos)
+    //datos de prueba con folios desordenados para probar los ordenamientos
     private void cargarDatosPrueba() {
         this.registrar(new Solicitud(105, "Ana Lopez", "Contabilidad", "No enciende la computadora", "Hardware", "Alta", "01/12/2026"));
         this.registrar(new Solicitud(102, "Luis Garcia", "Sistemas", "Error al abrir el sistema de nomina", "Software", "Media", "01/12/2026"));
