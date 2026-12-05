@@ -74,8 +74,10 @@ public class formBusqueda extends javax.swing.JFrame {
             }
         });
 
+        jCBBuscarPor.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBBuscarPor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Folio (secuencial)", "Folio (binaria)", "Nombre", "Tipo de problema" }));
 
+        jCBOrdenarPor.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBOrdenarPor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Folio", "Nombre", "Prioridad" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
@@ -90,6 +92,7 @@ public class formBusqueda extends javax.swing.JFrame {
         jLabel5.setForeground(new java.awt.Color(0, 0, 51));
         jLabel5.setText("ORDENAR POR:");
 
+        jTabResultados.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jTabResultados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},

@@ -107,8 +107,10 @@ public class formPila extends javax.swing.JFrame {
             }
         });
 
+        jCBOperacion.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBOperacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
 
+        jCBFolio.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBFolio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
@@ -123,6 +125,7 @@ public class formPila extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(0, 0, 51));
         jLabel3.setText("SOLICITUD:");
 
+        jTPila.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jTPila.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},

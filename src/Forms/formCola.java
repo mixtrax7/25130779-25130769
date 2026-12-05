@@ -115,6 +115,7 @@ public class formCola extends javax.swing.JFrame {
             }
         });
 
+        jCBFolio.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBFolio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
         jLabFrente.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
@@ -129,6 +130,7 @@ public class formCola extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(0, 0, 51));
         jLabel4.setText("FOLIO:");
 
+        jTabCola.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jTabCola.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {},
@@ -150,6 +152,7 @@ public class formCola extends javax.swing.JFrame {
             }
         });
 
+        jTabPendientes.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jTabPendientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},

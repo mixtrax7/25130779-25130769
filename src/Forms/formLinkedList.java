@@ -91,6 +91,7 @@ public class formLinkedList extends javax.swing.JFrame {
         jTASolucion.setRows(5);
         jScrollPane2.setViewportView(jTASolucion);
 
+        jTabResueltas.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jTabResueltas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -126,6 +127,7 @@ public class formLinkedList extends javax.swing.JFrame {
         jLabel7.setForeground(new java.awt.Color(0, 0, 51));
         jLabel7.setText("LISTA ENLAZADA (HISTORIAL DE RESUELTAS):");
 
+        jCBEnAtencion.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBEnAtencion.setMaximumRowCount(10);
         jCBEnAtencion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
@@ -161,6 +163,8 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
 
+        jCBPendientes.setEditable(true);
+        jCBPendientes.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBPendientes.setMaximumRowCount(10);
         jCBPendientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
