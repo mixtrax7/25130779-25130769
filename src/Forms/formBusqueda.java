@@ -305,7 +305,7 @@ public class formBusqueda extends javax.swing.JFrame {
                     res = new Solicitud[0];
                 } else {
                     res = new Solicitud[1];
-                    res[0] = oFM.oSis.getArreglo()[pos];
+                    res[0] = oFM.oSis.obtenerSolicitud(folio);
                 }
             } else {
                 //opc 2 = nombre (criterio 1), opc 3 = tipo (criterio 2)
