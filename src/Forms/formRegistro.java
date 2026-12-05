@@ -34,19 +34,19 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jTF_nombre = new javax.swing.JTextField();
-        jTF_descripcion = new javax.swing.JTextField();
-        jTF_folio = new javax.swing.JTextField();
-        jCB_tipoProblema = new javax.swing.JComboBox<>();
-        jCB_prioridad = new javax.swing.JComboBox<>();
-        jCB_departamento = new javax.swing.JComboBox<>();
+        jTFNombre = new javax.swing.JTextField();
+        jTFDescripcion = new javax.swing.JTextField();
+        jTFFolio = new javax.swing.JTextField();
+        jCBTipoProblema = new javax.swing.JComboBox<>();
+        jCBPrioridad = new javax.swing.JComboBox<>();
+        jCBDepartamento = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
-        jTF_fecha = new javax.swing.JTextField();
+        jTFFecha = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        jTabRegistro = new javax.swing.JTable();
+        jButRegistrar = new javax.swing.JButton();
+        jButConsultar = new javax.swing.JButton();
+        jButLimpiar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -68,16 +68,16 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel6.setText("DEPARTAMENTO:");
 
-        jCB_tipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "hardware", "software", "red", "otro" }));
+        jCBTipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "hardware", "software", "red", "otro" }));
 
-        jCB_prioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "alta", "media", "baja" }));
+        jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", "alta", "media", "baja" }));
 
-        jCB_departamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí", " ", " ", " " }));
+        jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione aquí" }));
 
         jLabel7.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel7.setText("FECHA:");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTabRegistro.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -88,16 +88,16 @@ public class formRegistro extends javax.swing.JFrame {
                 "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(jTabRegistro);
 
-        jButton1.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButton1.setText("REGISTRAR");
+        jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButRegistrar.setText("REGISTRAR");
 
-        jButton2.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButton2.setText("CONSULTAR");
+        jButConsultar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButConsultar.setText("CONSULTAR");
 
-        jButton3.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButton3.setText("LIMPIAR");
+        jButLimpiar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButLimpiar.setText("LIMPIAR");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -117,20 +117,20 @@ public class formRegistro extends javax.swing.JFrame {
                             .addComponent(jLabel6))
                         .addGap(36, 36, 36)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTF_fecha, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jTF_descripcion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
-                                .addComponent(jTF_nombre, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTF_folio, javax.swing.GroupLayout.Alignment.LEADING))
-                            .addComponent(jCB_tipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCB_prioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCB_departamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(jTFDescripcion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
+                                .addComponent(jTFNombre, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jTFFolio, javax.swing.GroupLayout.Alignment.LEADING))
+                            .addComponent(jCBTipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1)
+                        .addComponent(jButRegistrar)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton2)
+                        .addComponent(jButConsultar)
                         .addGap(20, 20, 20)
-                        .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)))
+                        .addComponent(jButLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGap(49, 49, 49)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 683, Short.MAX_VALUE)
                 .addGap(35, 35, 35))
@@ -143,36 +143,36 @@ public class formRegistro extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
-                            .addComponent(jTF_folio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTFFolio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(22, 22, 22)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
-                            .addComponent(jTF_nombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTFNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTF_descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTFDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTF_fecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel7))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel4)
-                            .addComponent(jCB_tipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBTipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jCB_prioridad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5))
                         .addGap(19, 19, 19)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jCB_departamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel6))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton1)
-                            .addComponent(jButton2)
-                            .addComponent(jButton3)))
+                            .addComponent(jButRegistrar)
+                            .addComponent(jButConsultar)
+                            .addComponent(jButLimpiar)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
@@ -206,12 +206,12 @@ public class formRegistro extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jCB_departamento;
-    private javax.swing.JComboBox<String> jCB_prioridad;
-    private javax.swing.JComboBox<String> jCB_tipoProblema;
+    private javax.swing.JButton jButConsultar;
+    private javax.swing.JButton jButLimpiar;
+    private javax.swing.JButton jButRegistrar;
+    private javax.swing.JComboBox<String> jCBDepartamento;
+    private javax.swing.JComboBox<String> jCBPrioridad;
+    private javax.swing.JComboBox<String> jCBTipoProblema;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -220,10 +220,10 @@ public class formRegistro extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTF_descripcion;
-    private javax.swing.JTextField jTF_fecha;
-    private javax.swing.JTextField jTF_folio;
-    private javax.swing.JTextField jTF_nombre;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTFDescripcion;
+    private javax.swing.JTextField jTFFecha;
+    private javax.swing.JTextField jTFFolio;
+    private javax.swing.JTextField jTFNombre;
+    private javax.swing.JTable jTabRegistro;
     // End of variables declaration//GEN-END:variables
 }

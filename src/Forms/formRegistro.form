@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -38,23 +38,23 @@
                       </Group>
                       <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jTF_fecha" min="-2" pref="176" max="-2" attributes="0"/>
+                          <Component id="jTFFecha" min="-2" pref="176" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                              <Component id="jTF_descripcion" alignment="0" pref="176" max="32767" attributes="0"/>
-                              <Component id="jTF_nombre" alignment="0" max="32767" attributes="0"/>
-                              <Component id="jTF_folio" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jTFDescripcion" alignment="0" pref="176" max="32767" attributes="0"/>
+                              <Component id="jTFNombre" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jTFFolio" alignment="0" max="32767" attributes="0"/>
                           </Group>
-                          <Component id="jCB_tipoProblema" alignment="0" min="-2" pref="176" max="-2" attributes="0"/>
-                          <Component id="jCB_prioridad" alignment="0" min="-2" pref="176" max="-2" attributes="0"/>
-                          <Component id="jCB_departamento" min="-2" pref="176" max="-2" attributes="0"/>
+                          <Component id="jCBTipoProblema" alignment="0" min="-2" pref="176" max="-2" attributes="0"/>
+                          <Component id="jCBPrioridad" alignment="0" min="-2" pref="176" max="-2" attributes="0"/>
+                          <Component id="jCBDepartamento" min="-2" pref="176" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <Component id="jButton1" min="-2" max="-2" attributes="0"/>
+                      <Component id="jButRegistrar" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="jButton2" min="-2" max="-2" attributes="0"/>
+                      <Component id="jButConsultar" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="jButton3" pref="107" max="32767" attributes="0"/>
+                      <Component id="jButLimpiar" max="32767" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace min="-2" pref="49" max="-2" attributes="0"/>
@@ -71,43 +71,43 @@
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jTF_folio" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jTFFolio" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="jLabel3" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jTF_nombre" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jTFNombre" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jTF_descripcion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jTFDescripcion" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jTF_fecha" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jTFFecha" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jCB_tipoProblema" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jCBTipoProblema" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jCB_prioridad" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jCBPrioridad" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jLabel5" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jCB_departamento" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jCBDepartamento" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jButton1" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jButton2" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jButton3" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButRegistrar" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButConsultar" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButLimpiar" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <Component id="jScrollPane1" min="-2" pref="354" max="-2" attributes="0"/>
@@ -166,13 +166,13 @@
         <Property name="text" type="java.lang.String" value="DEPARTAMENTO:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="jTF_nombre">
+    <Component class="javax.swing.JTextField" name="jTFNombre">
     </Component>
-    <Component class="javax.swing.JTextField" name="jTF_descripcion">
+    <Component class="javax.swing.JTextField" name="jTFDescripcion">
     </Component>
-    <Component class="javax.swing.JTextField" name="jTF_folio">
+    <Component class="javax.swing.JTextField" name="jTFFolio">
     </Component>
-    <Component class="javax.swing.JComboBox" name="jCB_tipoProblema">
+    <Component class="javax.swing.JComboBox" name="jCBTipoProblema">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="5">
@@ -188,7 +188,7 @@
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
     </Component>
-    <Component class="javax.swing.JComboBox" name="jCB_prioridad">
+    <Component class="javax.swing.JComboBox" name="jCBPrioridad">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="4">
@@ -203,14 +203,11 @@
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
     </Component>
-    <Component class="javax.swing.JComboBox" name="jCB_departamento">
+    <Component class="javax.swing.JComboBox" name="jCBDepartamento">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="4">
+          <StringArray count="1">
             <StringItem index="0" value="seleccione aqu&#xed;"/>
-            <StringItem index="1" value=" "/>
-            <StringItem index="2" value=" "/>
-            <StringItem index="3" value=" "/>
           </StringArray>
         </Property>
       </Properties>
@@ -226,7 +223,7 @@
         <Property name="text" type="java.lang.String" value="FECHA:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="jTF_fecha">
+    <Component class="javax.swing.JTextField" name="jTFFecha">
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>
@@ -235,7 +232,7 @@
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
       <SubComponents>
-        <Component class="javax.swing.JTable" name="jTable1">
+        <Component class="javax.swing.JTable" name="jTabRegistro">
           <Properties>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="7" rowCount="4">
@@ -294,7 +291,7 @@
         </Component>
       </SubComponents>
     </Container>
-    <Component class="javax.swing.JButton" name="jButton1">
+    <Component class="javax.swing.JButton" name="jButRegistrar">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Swis721 BT" size="12" style="1"/>
@@ -302,7 +299,7 @@
         <Property name="text" type="java.lang.String" value="REGISTRAR"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JButton" name="jButton2">
+    <Component class="javax.swing.JButton" name="jButConsultar">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Swis721 BT" size="12" style="1"/>
@@ -310,7 +307,7 @@
         <Property name="text" type="java.lang.String" value="CONSULTAR"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JButton" name="jButton3">
+    <Component class="javax.swing.JButton" name="jButLimpiar">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Swis721 BT" size="12" style="1"/>
