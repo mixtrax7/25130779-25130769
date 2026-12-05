@@ -11,6 +11,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+
 /**
  *
  * @author Andre
@@ -28,7 +29,7 @@ public class Sistema {
     private Queue<Solicitud> colaBaja;
 
     //modulo 3: historial de resueltas
-    private LinkedList<Solicitud> listaResueltas;  
+    private LinkedList<Solicitud> listaResueltas;
     private NodeLinkedList nodoRecorrido;
     private int posRecorrido;
 
@@ -208,8 +209,85 @@ public class Sistema {
         this.registrar(new Solicitud(104, "Pedro Mora", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "04/12/2026"));
     }
 
-     //MODULO 3 ATENCION Y SEGUIMIENTO
-    //regresa la solicitud que esta en la posicion pos del combo (la 1 es la primera) con ese estado
+    //MODULO 2
+    public Queue<Solicitud> oCola = new Queue(15);
+
+    //convierte la prioridad en numero para compararla
+    private int nivel(String prioridad) {
+        if (prioridad.equalsIgnoreCase("Alta")) {
+            return 1;
+        } else if (prioridad.equalsIgnoreCase("Media")) {
+            return 2;
+        } else {
+            return 3;
+        }
+    }
+
+    //inserta respetando prioridad; dentro del mismo nivel queda al final (orden de llegada)
+    public boolean insertarCola(Solicitud oSol) {
+        if (oCola.isFull()) {
+            JOptionPane.showMessageDialog(null, "La cola esta llena");
+            return false;
+        }
+        int count = oCola.size();
+        boolean insertado = false;
+
+        for (int i = 0; i < count; i++) {
+            Solicitud oAux = oCola.delete();
+            //la nueva se mete antes del primero que tenga menos prioridad
+            if (!insertado && nivel(oAux.getPrioridad()) > nivel(oSol.getPrioridad())) {
+                oCola.insert(oSol);
+                insertado = true;
+            }
+            oCola.insert(oAux);
+        }
+        //si no encontro a nadie con menos prioridad, va al final
+        if (!insertado) {
+            oCola.insert(oSol);
+        }
+        return true;
+    }
+
+    public Solicitud atenderCola() {
+        if (oCola.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La cola esta vacia");
+            return null;
+        }
+        return oCola.delete();
+    }
+
+    //ve el frente sin sacarlo (rotando la cola completa)
+    public Solicitud siguienteCola() {
+        if (oCola.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La cola esta vacia");
+            return null;
+        }
+        Solicitud oFrente = null;
+        int count = oCola.size();
+        for (int i = 0; i < count; i++) {
+            Solicitud oAux = oCola.delete();
+            if (i == 0) {
+                oFrente = oAux;
+            }
+            oCola.insert(oAux);
+        }
+        return oFrente;
+    }
+
+    //copia la cola a un arreglo frente en la posicion 0 sin perder el orden
+    public Solicitud[] colaAArreglo() {
+        int n = oCola.size();
+        Solicitud[] arr = new Solicitud[n];
+        for (int i = 0; i < n; i++) {
+            Solicitud oSol = oCola.delete();
+            arr[i] = oSol;
+            oCola.insert(oSol);
+        }
+        return arr;
+    }
+
+    //MODULO 3 ATENCION Y SEGUIMIENTO
+    //regresa la solicitud que esta en la posicion pos del combo con ese estado
     //solo cuenta las que no estan en la cola
     private Solicitud solicitudDelCombo(String estado, int pos) {
         int n = 0;
@@ -224,7 +302,7 @@ public class Sistema {
         return null;
     }
 
-    //llena el combo con folio ( nombre de las solicitudes de ese estado)
+    //llena el combo con folio nombre de las solicitudes de ese estado
     public void llenarComboPorEstado(JComboBox oJCB, String estado) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
 
@@ -279,7 +357,7 @@ public class Sistema {
 
     //dibuja la lista: fila 0 primero/ultimo, fila 1 folio y enlace, fila 2 nodo actual del recorrido
     public void mostrarLista(JTable tabla) {
-          DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
 
         //countNodes muestra un mensaje si la lista esta vacia, por eso se revisa antes
         int total = 0;
@@ -322,7 +400,7 @@ public class Sistema {
         }
     }
 
-    //cada vez que se llama avanza un nodo, al pasar el ultimo avisa y empieza de nuevo
+    //cada vez que se llama avanza un nodo al pasar el ultimo avisa y empieza de nuevo
     public void recorrerLista(JTable tabla, JTextArea area) {
         if (listaResueltas.isEmpty()) {
             JOptionPane.showMessageDialog(null, "La lista esta vacia");
@@ -352,7 +430,7 @@ public class Sistema {
 
     //llena la tabla de resueltas recorriendo la lista
     public void mostrarResueltas(JTable tabla) {
-         DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
 
         int total = 0;
         if (!listaResueltas.isEmpty()) {
@@ -375,9 +453,8 @@ public class Sistema {
             i++;
         }
     }
-    
+
     //MODULO 4 HISTORIAL DE OPERACIONES
-    
     //llena el combo con folio - nombre de todas las solicitudes del arreglo
     public void llenarComboFolios(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
@@ -389,7 +466,7 @@ public class Sistema {
         oJCB.setModel(oModelo);
     }
 
-    //tipo es el getSelectedIndex() del combo de operaciones (1 registro, 2 inicio, 3 resolucion)
+    //tipo es el getSelectedIndex() del combo de operaciones 1 registro 2 inicio 3 resolucion
     //posFolio es el getSelectedIndex() del combo de folios
     public boolean apilarManual(int tipo, int posFolio) {
         if (tipo <= 0) {
@@ -444,8 +521,8 @@ public class Sistema {
         }
     }
 
-    //dibuja la pila en la tabla (fila 0 = tope), llena el area y el campo del tope
-    //se saca todo a una pila auxiliar y despues se regresa, asi la pila queda igual
+    //dibuja la pila en la tabla fila 0 = tope llena el area y el campo del tope
+    //se saca todo a una pila auxiliar y despues se regresa asi la pila queda igual
     public void mostrarPila(JTable tabla, JTextArea area, JTextField tfTope) {
         DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
         int total = pilaOperaciones.getTop() + 1;
@@ -478,7 +555,7 @@ public class Sistema {
             pilaOperaciones.push(aux.pop());
         }
     }
-    
+
     // MODULO 5: ORDENAMIENTO Y BUSQUEDA 
     //criterio: 0 = folio, 1 = nombre, 2 = prioridad
     private int comparar(Solicitud a, Solicitud b, int criterio) {
