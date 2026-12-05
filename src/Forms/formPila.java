@@ -141,6 +141,7 @@ public class formPila extends javax.swing.JFrame {
         jTPila.setShowGrid(true);
         jScrollPane1.setViewportView(jTPila);
 
+        jTAHistorial.setEditable(false);
         jTAHistorial.setColumns(20);
         jTAHistorial.setRows(5);
         jScrollPane2.setViewportView(jTAHistorial);

@@ -86,6 +86,7 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
 
+        jTASolucion.setEditable(false);
         jTASolucion.setColumns(20);
         jTASolucion.setRows(5);
         jScrollPane2.setViewportView(jTASolucion);
@@ -100,7 +101,15 @@ public class formLinkedList extends javax.swing.JFrame {
             new String [] {
                 "Folio", "Nombre", "Departamento", "Tipo", "Prioridad", "Fecha"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(jTabResueltas);
 
         jTabLista.setModel(new javax.swing.table.DefaultTableModel(
