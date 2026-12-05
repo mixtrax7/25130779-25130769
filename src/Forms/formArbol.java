@@ -6,17 +6,18 @@ package Forms;
 //6TO FORM
 /**
  *
- * @author randa
+ * @author Alee
  */
 public class formArbol extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formArbol.class.getName());
-
+    public FormMenu oFM;
     /**
      * Creates new form formArbol
      */
-    public formArbol() {
+    public formArbol(FormMenu oFM) {
         initComponents();
+        this.oFM = oFM;
     }
 
     /**
@@ -66,7 +67,7 @@ public class formArbol extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new formArbol().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormMenu().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

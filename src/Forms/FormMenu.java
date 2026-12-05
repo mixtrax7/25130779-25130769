@@ -4,15 +4,28 @@
  */
 package Forms;
 
+import Clases.Sistema;
 import javax.swing.JOptionPane;
 
 /**
  *
- * @author Karol
+ * @author Andre
  */
+//ANDRE BALAREZO RODRIGUEZ
+//MONICA ALEJANDRA BETANCOURT JIMENEZ
 public class FormMenu extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMenu.class.getName());
+
+    //atributos
+    public Sistema oSis;
+    public formRegistro frmRgst;
+    public formCola frmCol;
+    public formAtencion frmAtcn;
+    public formPila frmPil;
+    public formBusqueda frmBsqd;
+    public formArbol frmArbl;
+    public formGrafo frmGrf;
 
     /**
      * Creates new form FormMenu
@@ -21,6 +34,16 @@ public class FormMenu extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
+
+        //primero se crea el sistema, porque los forms lo usan
+        this.oSis = new Sistema();
+        frmRgst = new formRegistro(this);
+        frmCol = new formCola(this);
+        frmAtcn = new formAtencion(this);
+        frmPil = new formPila(this);
+        frmBsqd = new formBusqueda(this);
+        frmArbl = new formArbol(this);
+        frmGrf = new formGrafo(this);
     }
 
     /**
@@ -130,43 +153,36 @@ public class FormMenu extends javax.swing.JFrame {
             //si no seleccionó nada y lo dejo en la opcion de ejemplo, le pide que seleccione una
             switch (opc) {
                 case "Registro de solicitudes":
-                    formRegistro frmRgst = new formRegistro();
                     frmRgst.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Organización de solicitudes pendientes":
-                    formCola frmCol = new formCola();
                     frmCol.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Atención y seguimiento":
-                    formAtencion frmAtcn = new formAtencion();
                     frmAtcn.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Historial de operaciones":
-                    formPila frmPil = new formPila();
                     frmPil.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Consulta, búsqueda y ordenamiento":
-                    formBusqueda frmBsqd = new formBusqueda();
                     frmBsqd.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Índice de solicitudes y estadísticas":
-                    formArbol frmArbl = new formArbol();
                     frmArbl.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
                 case "Mapa de conexiones de la institución":
-                    formGrafo frmGrf = new formGrafo();
                     frmGrf.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;

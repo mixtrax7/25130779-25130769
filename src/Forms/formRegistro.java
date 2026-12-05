@@ -4,20 +4,26 @@
  */
 package Forms;
 // 1ER FORM
+
+import Clases.Sistema;
+
 /**
  *
  * @author Alee
  */
+//ANDRE BALAREZO RODRIGUEZ
+//MONICA ALEJANDRA BETANCOURT JIMENEZ
 public class formRegistro extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formRegistro.class.getName());
+    public FormMenu oFM;
 
     /**
      * Creates new form formRegistro
      */
-    public formRegistro() {
+    public formRegistro(FormMenu oFM) {
         initComponents();
-        
+        this.oFM = oFM;
     }
 
     /**
@@ -241,7 +247,7 @@ public class formRegistro extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new formRegistro().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormMenu().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
