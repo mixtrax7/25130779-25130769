@@ -130,7 +130,7 @@ public class formRegistro extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel1.setText("FOLIO:");
 
-        jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Sistemas", "Contabilidad", "Recursos Humanos", "Direccion", "Ventas" }));
 
         jLabel2.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel2.setText("DESCRIPCIÓN:");
