@@ -19,9 +19,9 @@ public class FormMenu extends javax.swing.JFrame {
 
     //atributos
     public Sistema oSis;
-    public formRegistro frmRgst;
+    public formArray frmRgst;
     public formCola frmCol;
-    public formAtencion frmAtcn;
+    public formLinkedList frmAtcn;
     public formPila frmPil;
     public formBusqueda frmBsqd;
     public formArbol frmArbl;
@@ -37,9 +37,9 @@ public class FormMenu extends javax.swing.JFrame {
 
         //primero se crea el sistema, porque los forms lo usan
         this.oSis = new Sistema();
-        frmRgst = new formRegistro(this);
+        frmRgst = new formArray(this);
         frmCol = new formCola(this);
-        frmAtcn = new formAtencion(this);
+        frmAtcn = new formLinkedList(this);
         frmPil = new formPila(this);
         frmBsqd = new formBusqueda(this);
         frmArbl = new formArbol(this);

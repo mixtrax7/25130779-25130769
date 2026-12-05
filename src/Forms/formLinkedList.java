@@ -8,14 +8,14 @@ package Forms;
  *
  * @author Alee
  */
-public class formAtencion extends javax.swing.JFrame {
+public class formLinkedList extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formAtencion.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formLinkedList.class.getName());
     public FormMenu oFM;
     /**
      * Creates new form formAtencion
      */
-    public formAtencion(FormMenu oFM) {
+    public formLinkedList(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
     }

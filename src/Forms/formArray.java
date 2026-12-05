@@ -15,15 +15,15 @@ import javax.swing.JOptionPane;
  */
 //ANDRE BALAREZO RODRIGUEZ
 //MONICA ALEJANDRA BETANCOURT JIMENEZ
-public class formRegistro extends javax.swing.JFrame {
+public class formArray extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formRegistro.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formArray.class.getName());
     public FormMenu oFM;
 
     /**
      * Creates new form formRegistro
      */
-    public formRegistro(FormMenu oFM) {
+    public formArray(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
     }
