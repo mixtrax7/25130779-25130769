@@ -26,6 +26,8 @@ public class formLinkedList extends javax.swing.JFrame {
     public formLinkedList(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     //valida el formato dd/mm/aaaa usando solo charAt y length

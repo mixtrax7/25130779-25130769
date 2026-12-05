@@ -26,6 +26,8 @@ public class formArbol extends javax.swing.JFrame {
     public formArbol(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     //valida el formato dd/mm/aaaa usando solo charAt y length

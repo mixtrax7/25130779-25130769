@@ -26,6 +26,8 @@ public class formGrafo extends javax.swing.JFrame {
     public formGrafo(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     //valida el formato dd/mm/aaaa usando solo charAt y length

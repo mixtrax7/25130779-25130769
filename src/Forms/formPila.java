@@ -26,6 +26,8 @@ public class formPila extends javax.swing.JFrame {
     public formPila(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     //valida el formato dd/mm/aaaa usando solo charAt y length
