@@ -122,6 +122,7 @@ public class Sistema {
     }
 
     //METODOS
+    //MODDULO 1
     //regresa la posicion del folio en el arreglo o -1 si no existe
     public int buscarPosFolio(int folio) {
         for (int i = 0; i < cont; i++) {
@@ -185,6 +186,10 @@ public class Sistema {
         DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
         oModelo.setRowCount(cont);
 
+        if (oModelo.getColumnCount() < 8) {
+            oModelo.setColumnCount(8);
+        }
+
         for (int i = 0; i < cont; i++) {
             oModelo.setValueAt(arreglo[i].getFolio(), i, 0);
             oModelo.setValueAt(arreglo[i].getNombre(), i, 1);
@@ -212,15 +217,31 @@ public class Sistema {
     //MODULO 2
     public Queue<Solicitud> oCola = new Queue(15);
 
-    //convierte la prioridad en numero para compararla
-    private int nivel(String prioridad) {
-        if (prioridad.equalsIgnoreCase("Alta")) {
-            return 1;
-        } else if (prioridad.equalsIgnoreCase("Media")) {
-            return 2;
-        } else {
-            return 3;
+    //llena el combo con las solicitudes pendientes que aun no estan en la cola
+    public void cargarComboPendientes(JComboBox oJCB) {
+        //deja solo el indice 0 
+        while (oJCB.getItemCount() > 1) {
+            oJCB.removeItemAt(1);
         }
+        for (int i = 0; i < cont; i++) {
+            if (!arreglo[i].isEnCola() && arreglo[i].getEstado().equals("Pendiente")) {
+                oJCB.addItem(arreglo[i].toString());
+            }
+        }
+    }
+
+    //pos es el indice del combo 
+    public Solicitud pendienteEnPos(int pos) {
+        int k = 0;
+        for (int i = 0; i < cont; i++) {
+            if (!arreglo[i].isEnCola() && arreglo[i].getEstado().equals("Pendiente")) {
+                k++;
+                if (k == pos) {
+                    return arreglo[i];
+                }
+            }
+        }
+        return null;
     }
 
     //inserta respetando prioridad; dentro del mismo nivel queda al final (orden de llegada)
@@ -235,7 +256,7 @@ public class Sistema {
         for (int i = 0; i < count; i++) {
             Solicitud oAux = oCola.delete();
             //la nueva se mete antes del primero que tenga menos prioridad
-            if (!insertado && nivel(oAux.getPrioridad()) > nivel(oSol.getPrioridad())) {
+            if (!insertado && oAux.nivel() > oSol.nivel()) {
                 oCola.insert(oSol);
                 insertado = true;
             }
@@ -245,6 +266,8 @@ public class Sistema {
         if (!insertado) {
             oCola.insert(oSol);
         }
+        oSol.setEnCola(true);
+        this.apilarOperacion("Cola insertar - Folio " + oSol.getFolio());
         return true;
     }
 
@@ -253,7 +276,11 @@ public class Sistema {
             JOptionPane.showMessageDialog(null, "La cola esta vacia");
             return null;
         }
-        return oCola.delete();
+        Solicitud oSol = oCola.delete();
+        oSol.setEnCola(false);
+        oSol.setEstado("En atención");
+        this.apilarOperacion("Inicio de atencion - Folio " + oSol.getFolio());
+        return oSol;
     }
 
     //ve el frente sin sacarlo (rotando la cola completa)
@@ -274,8 +301,8 @@ public class Sistema {
         return oFrente;
     }
 
-    //copia la cola a un arreglo frente en la posicion 0 sin perder el orden
-    public Solicitud[] colaAArreglo() {
+    //copia la cola a un arreglo (frente en la posicion 0) sin perder el orden
+    private Solicitud[] colaAArreglo() {
         int n = oCola.size();
         Solicitud[] arr = new Solicitud[n];
         for (int i = 0; i < n; i++) {
@@ -284,6 +311,29 @@ public class Sistema {
             oCola.insert(oSol);
         }
         return arr;
+    }
+
+    //representacion grafica horizontal: frente a la izquierda, final a la derecha
+    public void mostrarCola(JTable tabla) {
+        Solicitud[] arr = this.colaAArreglo();
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        oModelo.setRowCount(3);
+        oModelo.setColumnCount(arr.length);
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i].mostrarColumna(tabla, i, i + 1);
+        }
+    }
+
+    //tabla de solicitudes en espera (mismas 8 columnas que la tabla de registro)
+    public void mostrarPendientes(JTable tabla) {
+        Solicitud[] arr = this.colaAArreglo();
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        oModelo.setRowCount(arr.length);
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i].mostrarFila(tabla, i);
+        }
     }
 
     //MODULO 3 ATENCION Y SEGUIMIENTO

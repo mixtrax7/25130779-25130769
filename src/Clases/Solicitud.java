@@ -4,6 +4,8 @@
  */
 package Clases;
 
+import javax.swing.JTable;
+
 /**
  *
  * @author Andre
@@ -137,6 +139,35 @@ public class Solicitud {
         this.enCola = enCola;
     }
 
+    public int nivel() {
+        if (this.prioridad.equalsIgnoreCase("Alta")) {
+            return 1;
+        } else if (this.prioridad.equalsIgnoreCase("Media")) {
+            return 2;
+        } else {
+            return 3;
+        }
+    }
+
+    //llena una fila de la tabla de solicitudes de 8 columnas
+    public void mostrarFila(javax.swing.JTable tabla, int fila) {
+        tabla.setValueAt(this.folio, fila, 0);
+        tabla.setValueAt(this.nombre, fila, 1);
+        tabla.setValueAt(this.descripcion, fila, 2);
+        tabla.setValueAt(this.tipo, fila, 3);
+        tabla.setValueAt(this.prioridad, fila, 4);
+        tabla.setValueAt(this.departamento, fila, 5);
+        tabla.setValueAt(this.fecha, fila, 6);
+        tabla.setValueAt(this.estado, fila, 7);
+    }
+
+    //llena una columna de la representacion horizontal de la cola
+    public void mostrarColumna(JTable tabla, int col, int pos) {
+        tabla.setValueAt(pos, 0, col);
+        tabla.setValueAt(this.folio, 1, col);
+        tabla.setValueAt(this.prioridad, 2, col);
+    }
+
     @Override
     public String toString() {
         return "Folio: " + this.folio
@@ -146,6 +177,7 @@ public class Solicitud {
                 + " \nTipo: " + this.tipo
                 + " \nPrioridad: " + this.prioridad
                 + " \nFecha: " + this.fecha
-                + " \nEstado: " + this.estado;
+                + " \nEstado: " + this.estado
+                + this.folio + " " + this.nombre + " (" + this.prioridad + ")";
     }
 }
