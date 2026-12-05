@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Alee
+ * @author Andre
  */
 //ANDRE BALAREZO RODRIGUEZ
 //MONICA ALEJANDRA BETANCOURT JIMENEZ
