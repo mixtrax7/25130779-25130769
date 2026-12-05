@@ -788,4 +788,51 @@ public class Sistema {
         }
     }
 
+    //MODULO 6
+    public Solicitud buscarPorFolio(int folio) {
+        for (int i = 0; i < cont; i++) {
+            if (arreglo[i].getFolio() == folio) {
+                return arreglo[i];
+            }
+        }
+        return null;
+    }
+
+    //Recursivos sobre el arreglo
+    public int contarEstado(String estado, int i) {
+        if (i == cont) {
+            return 0;
+        }
+        if (arreglo[i].getEstado().equalsIgnoreCase(estado)) {
+            return 1 + contarEstado(estado, i + 1);
+        }
+        return contarEstado(estado, i + 1);
+    }
+
+    public int contarTipo(String tipo, int i) {
+        if (i == cont) {
+            return 0;
+        }
+        if (arreglo[i].getTipo().equalsIgnoreCase(tipo)) {
+            return 1 + contarTipo(tipo, i + 1);
+        }
+        return contarTipo(tipo, i + 1);
+    }
+
+    public String estadisticas() {
+        return "-ESTADISTICAS-"
+                + "\nTotal registradas: " + this.cont
+                + "\nPendientes: " + contarEstado("Pendiente", 0)
+                + "\nEn atencion: " + contarEstado("En atención", 0)
+                + "\nResueltas: " + contarEstado("Resuelta", 0)
+                + "\n\nPor tipo de problema"
+                + "\nHardware: " + contarTipo("Hardware", 0)
+                + "\nSoftware: " + contarTipo("Software", 0)
+                + "\nRed: " + contarTipo("Red", 0)
+                + "\nOtro: " + contarTipo("Otro", 0)
+                + "\n\nNodos en el arbol: " + arbol.countNodes(arbol.getRoot(), 0)
+                + "\nAltura del arbol: " + arbol.altura(arbol.getRoot())
+                + "\nNodos hoja: " + arbol.contarHojas(arbol.getRoot());
+    }
+
 }

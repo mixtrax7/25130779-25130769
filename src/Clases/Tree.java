@@ -210,4 +210,85 @@ public class Tree<T> {
         }
     }
 
+    //recorridos que regresan texto para el jtextarea
+    public String inordenTexto(NodeTree root, String res) {
+        if (root == null) {
+            return res;
+        }
+        res = inordenTexto(root.getLeft(), res);
+        res += root.getData() + " ";
+        return inordenTexto(root.getRight(), res);
+    }
+
+    public String preordenTexto(NodeTree root, String res) {
+        if (root == null) {
+            return res;
+        }
+        res += root.getData() + " ";
+        res = preordenTexto(root.getLeft(), res);
+        return preordenTexto(root.getRight(), res);
+    }
+
+    public String posordenTexto(NodeTree root, String res) {
+        if (root == null) {
+            return res;
+        }
+        res = posordenTexto(root.getLeft(), res);
+        res = posordenTexto(root.getRight(), res);
+        return res + root.getData() + " ";
+    }
+
+    //Recursivos adicionales para las estadísticas del arbol
+    public int altura(NodeTree root) {
+        if (root == null) {
+            return 0;
+        }
+        int izq = altura(root.getLeft());
+        int der = altura(root.getRight());
+        if (izq > der) {
+            return izq + 1;
+        } else {
+            return der + 1;
+        }
+    }
+
+    public int contarHojas(NodeTree root) {
+        if (root == null) {
+            return 0;
+        }
+        if (root.getLeft() == null && root.getRight() == null) {
+            return 1;
+        }
+        return contarHojas(root.getLeft()) + contarHojas(root.getRight());
+    }
+
+    //camino que sigue la busqueda por el arbol
+    public String ruta(NodeTree root, int target, String res) {
+        if (root == null) {
+            return res + "(no encontrado)";
+        }
+        res += root.getData();
+        if (target == (int) root.getData()) {
+            return res + " (encontrado)";
+        }
+        res += " -> ";
+        if (target > (int) root.getData()) {
+            return ruta(root.getRight(), target, res);
+        } else {
+            return ruta(root.getLeft(), target, res);
+        }
+    }
+
+    //dibujo en la tabla fila = nivel, columna = posicion inorden
+    //regresa la siguiente columna libre
+    public int dibujar(DefaultTableModel oModel, NodeTree root, int nivel, int col, String marca) {
+        if (root == null) {
+            return col;
+        }
+        col = dibujar(oModel, root.getLeft(), nivel + 1, col, "I: ");
+        oModel.setValueAt(marca + root.getData(), nivel, col);
+        col++;
+        return dibujar(oModel, root.getRight(), nivel + 1, col, "D: ");
+    }
+
 }//fin de la clase
