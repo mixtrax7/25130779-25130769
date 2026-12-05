@@ -37,7 +37,7 @@ public class Sistema {
     private Stack<String> pilaOperaciones;
 
     //modulo 6: indice por folio
-    private Tree<Integer> arbol;
+    public Tree<Integer> arbol;
 
     //constructor
     public Sistema() {

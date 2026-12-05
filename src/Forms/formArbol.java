@@ -5,9 +5,12 @@
 package Forms;
 // 6TO FORM
 
+import Clases.NodeTree;
 import Clases.Sistema;
 import Clases.Solicitud;
+import Clases.Tree;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,33 +33,15 @@ public class formArbol extends javax.swing.JFrame {
         this.setResizable(false);
     }
 
-    //valida el formato dd/mm/aaaa usando solo charAt y length
-    private boolean fechaValida(String f) {
-        if (f.length() != 10 || f.charAt(2) != '/' || f.charAt(5) != '/') {
-            return false;
-        }
-        //todas las demas posiciones deben ser digitos ASCII 48-57
-        for (int i = 0; i < f.length(); i++) {
-            if (i != 2 && i != 5) {
-                if (f.charAt(i) < 48 || f.charAt(i) > 57) {
-                    return false;
-                }
-            }
-        }
-        int dia = (f.charAt(0) - 48) * 10 + (f.charAt(1) - 48);
-        int mes = (f.charAt(3) - 48) * 10 + (f.charAt(4) - 48);
-        return dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12;
-    }
+    //redibuja el árbol en la tabla
+    public void mostrarArbol() {
+        Tree<Integer> arbol = oFM.oSis.arbol;
+        DefaultTableModel oModel = (DefaultTableModel) this.jTabArbol.getModel();
 
-    private void limpiarCampos() {
-        this.jTFFolio.setText("");
-        this.jTFNombre.setText("");
-        this.jTFDescripcion.setText("");
-        this.jTFFecha.setText("");
-        this.jCBTipo.setSelectedIndex(0);
-        this.jCBPrioridad.setSelectedIndex(0);
-        this.jCBDepartamento.setSelectedIndex(0);
-        this.jTFFolio.requestFocus();
+        oModel.setColumnCount(0);
+        oModel.setRowCount(arbol.altura(arbol.getRoot()));
+        oModel.setColumnCount(arbol.countNodes(arbol.getRoot(), 0));
+        arbol.dibujar(oModel, arbol.getRoot(), 0, 0, "RAIZ: ");
     }
 
     /**
@@ -69,25 +54,23 @@ public class formArbol extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jButRegistrar = new javax.swing.JButton();
+        jButInorden = new javax.swing.JButton();
         jTFNombre = new javax.swing.JTextField();
-        jButConsultar = new javax.swing.JButton();
+        jButPreorden = new javax.swing.JButton();
         jTFDescripcion = new javax.swing.JTextField();
-        jButLimpiar = new javax.swing.JButton();
         jTFFolio = new javax.swing.JTextField();
-        jCBTipo = new javax.swing.JComboBox<>();
-        jCBPrioridad = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
-        jCBDepartamento = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jTFFecha = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTabSolicitudes = new javax.swing.JTable();
+        jTabArbol = new javax.swing.JTable();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTAResultado = new javax.swing.JTextArea();
+        jButPosorden = new javax.swing.JButton();
+        jButBuscar = new javax.swing.JButton();
+        jButEstadisticas = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMIRM6 = new javax.swing.JMenuItem();
@@ -102,46 +85,25 @@ public class formArbol extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(152, 152, 214));
 
-        jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 51));
-        jLabel6.setText("DEPARTAMENTO:");
-
-        jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButRegistrar.setText("REGISTRAR");
-        jButRegistrar.addActionListener(new java.awt.event.ActionListener() {
+        jButInorden.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButInorden.setText("INORDEN");
+        jButInorden.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButRegistrarActionPerformed(evt);
+                jButInordenActionPerformed(evt);
             }
         });
 
-        jButConsultar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButConsultar.setText("CONSULTAR");
-        jButConsultar.addActionListener(new java.awt.event.ActionListener() {
+        jButPreorden.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButPreorden.setText("PREORDEN");
+        jButPreorden.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButConsultarActionPerformed(evt);
+                jButPreordenActionPerformed(evt);
             }
         });
-
-        jButLimpiar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButLimpiar.setText("LIMPIAR");
-        jButLimpiar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButLimpiarActionPerformed(evt);
-            }
-        });
-
-        jCBTipo.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jCBTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
-
-        jCBPrioridad.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 51));
         jLabel1.setText("FOLIO:");
-
-        jCBDepartamento.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Sistemas", "Contabilidad", "Recursos Humanos", "Direccion", "Ventas" }));
 
         jLabel2.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 51));
@@ -155,16 +117,8 @@ public class formArbol extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(0, 0, 51));
         jLabel3.setText("NOMBRE:");
 
-        jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 51));
-        jLabel4.setText("TIPO DE PROBLEMA:");
-
-        jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 51));
-        jLabel5.setText("PRIORIDAD:");
-
-        jTabSolicitudes.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jTabSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
+        jTabArbol.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
+        jTabArbol.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
@@ -183,16 +137,44 @@ public class formArbol extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTabSolicitudes.setShowGrid(true);
-        jScrollPane1.setViewportView(jTabSolicitudes);
-        if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
-            jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(200);
-            jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(200);
-            jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(200);
-            jTabSolicitudes.getColumnModel().getColumn(5).setMinWidth(120);
-            jTabSolicitudes.getColumnModel().getColumn(5).setPreferredWidth(120);
-            jTabSolicitudes.getColumnModel().getColumn(5).setMaxWidth(120);
+        jTabArbol.setShowGrid(true);
+        jScrollPane1.setViewportView(jTabArbol);
+        if (jTabArbol.getColumnModel().getColumnCount() > 0) {
+            jTabArbol.getColumnModel().getColumn(2).setMinWidth(200);
+            jTabArbol.getColumnModel().getColumn(2).setPreferredWidth(200);
+            jTabArbol.getColumnModel().getColumn(2).setMaxWidth(200);
+            jTabArbol.getColumnModel().getColumn(5).setMinWidth(120);
+            jTabArbol.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTabArbol.getColumnModel().getColumn(5).setMaxWidth(120);
         }
+
+        jTAResultado.setColumns(20);
+        jTAResultado.setRows(5);
+        jScrollPane2.setViewportView(jTAResultado);
+
+        jButPosorden.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButPosorden.setText("POSORDEN");
+        jButPosorden.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButPosordenActionPerformed(evt);
+            }
+        });
+
+        jButBuscar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButBuscar.setText("BUSCAR");
+        jButBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButBuscarActionPerformed(evt);
+            }
+        });
+
+        jButEstadisticas.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButEstadisticas.setText("ESTADISTICAS");
+        jButEstadisticas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButEstadisticasActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -202,30 +184,30 @@ public class formArbol extends javax.swing.JFrame {
                 .addGap(21, 21, 21)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButRegistrar)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButConsultar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButPreorden))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButInorden, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButPosorden))
+                            .addComponent(jButEstadisticas, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
                             .addComponent(jLabel2)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5)
                             .addComponent(jLabel7)
-                            .addComponent(jLabel6)
                             .addComponent(jLabel1))
-                        .addGap(36, 36, 36)
+                        .addGap(78, 78, 78)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jTFDescripcion, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jTFNombre, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTFFolio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(jTFFolio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(64, 64, 64)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(17, Short.MAX_VALUE))
@@ -254,23 +236,17 @@ public class formArbol extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel7))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5))
-                        .addGap(19, 19, 19)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6))
+                        .addGap(28, 28, 28)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButRegistrar)
-                            .addComponent(jButConsultar)
-                            .addComponent(jButLimpiar))
+                            .addComponent(jButBuscar)
+                            .addComponent(jButEstadisticas))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButInorden)
+                            .addComponent(jButPosorden)
+                            .addComponent(jButPreorden))
                         .addGap(40, 40, 40))))
         );
 
@@ -313,70 +289,34 @@ public class formArbol extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegistrarActionPerformed
+    private void jButInordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInordenActionPerformed
 
-        try {
-            //validar que los campos obligatorios esten completos
-            if (this.jTFFolio.getText().isEmpty() || this.jTFNombre.getText().isEmpty()
-                    || this.jTFDescripcion.getText().isEmpty() || this.jTFFecha.getText().isEmpty()) {
-                JOptionPane.showMessageDialog(rootPane, "Completa todos los campos");
-                return;
-            }
-            if (this.jCBTipo.getSelectedIndex() == 0 || this.jCBPrioridad.getSelectedIndex() == 0
-                    || this.jCBDepartamento.getSelectedIndex() == 0) {
-                JOptionPane.showMessageDialog(rootPane, "Selecciona el tipo de problema, la prioridad y el departamento");
-                return;
-            }
-
-            //si el folio no es un numero salta NumberFormatException
-            int folio = Integer.parseInt(this.jTFFolio.getText());
-            if (folio <= 0) {
-                JOptionPane.showMessageDialog(rootPane, "El folio debe ser un numero mayor a 0");
-                return;
-            }
-
-            if (!fechaValida(this.jTFFecha.getText())) {
-                JOptionPane.showMessageDialog(rootPane, "Escribe la fecha con el formato dd/mm/aaaa");
-                return;
-            }
-
-            //crear el objeto el estado inicia en pendiente
-            Solicitud oSol = new Solicitud(
-                    folio,
-                    this.jTFNombre.getText(),
-                    (String) this.jCBDepartamento.getSelectedItem(),
-                    this.jTFDescripcion.getText(),
-                    (String) this.jCBTipo.getSelectedItem(),
-                    (String) this.jCBPrioridad.getSelectedItem(),
-                    this.jTFFecha.getText());
-
-            //registrar valida arreglo lleno y folio repetido
-            if (oFM.oSis.registrar(oSol)) {
-                JOptionPane.showMessageDialog(rootPane, "Solicitud registrada con éxito");
-                oFM.oSis.mostrarTabla(this.jTabSolicitudes);
-                limpiarCampos();
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(rootPane, "El folio debe ser un número entero");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelva a intentar");
+        Tree<Integer> arbol = oFM.oSis.arbol;
+        if (arbol.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "El arbol esta vacio");
+        } else {
+            this.jTAResultado.setText("Inorden: "
+                    + arbol.inordenTexto(arbol.getRoot(), ""));
         }
 
-    }//GEN-LAST:event_jButRegistrarActionPerformed
+    }//GEN-LAST:event_jButInordenActionPerformed
 
-    private void jButConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsultarActionPerformed
-        if (oFM.oSis.getCont() == 0) {
-            JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
+    private void jButPreordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPreordenActionPerformed
+
+        Tree<Integer> arbol = oFM.oSis.arbol;
+        if (arbol.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "El arbol esta vacio");
+        } else {
+            this.jTAResultado.setText("Preorden: "
+                    + arbol.preordenTexto(arbol.getRoot(), ""));
         }
-        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
-    }//GEN-LAST:event_jButConsultarActionPerformed
 
-    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
-        limpiarCampos();
-    }//GEN-LAST:event_jButLimpiarActionPerformed
+    }//GEN-LAST:event_jButPreordenActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
+        this.mostrarArbol();
+        this.jTAResultado.setText("");
+        this.jTFFolio.setText("");
     }//GEN-LAST:event_formWindowActivated
 
     private void jMIRM6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM6ActionPerformed
@@ -389,6 +329,43 @@ public class formArbol extends javax.swing.JFrame {
             System.exit(0);
         }
     }//GEN-LAST:event_jMISP6ActionPerformed
+
+    private void jButPosordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPosordenActionPerformed
+
+        Tree<Integer> arbol = oFM.oSis.arbol;
+        if (arbol.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "El arbol esta vacio");
+        } else {
+            this.jTAResultado.setText("Posorden: "
+                    + arbol.posordenTexto(arbol.getRoot(), ""));
+        }
+    }//GEN-LAST:event_jButPosordenActionPerformed
+
+    private void jButBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarActionPerformed
+        Tree<Integer> arbol = oFM.oSis.arbol;
+        try {
+            if (arbol.isEmpty()) {
+                JOptionPane.showMessageDialog(rootPane, "El arbol esta vacio");
+                return;
+            }
+            int folio = Integer.parseInt(this.jTFFolio.getText());
+            NodeTree res = arbol.BinarySearch(folio);
+
+            if (res == null) {
+                JOptionPane.showMessageDialog(rootPane, "El folio " + folio + " no esta en el arbol");
+                this.jTAResultado.setText("Ruta: " + arbol.ruta(arbol.getRoot(), folio, ""));
+            } else {
+                this.jTAResultado.setText("Ruta: " + arbol.ruta(arbol.getRoot(), folio, "")
+                        + "\n\n" + oFM.oSis.buscarPorFolio(folio).toString());
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Escribe un folio numerico");
+        }
+    }//GEN-LAST:event_jButBuscarActionPerformed
+
+    private void jButEstadisticasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButEstadisticasActionPerformed
+        this.jTAResultado.setText(oFM.oSis.estadisticas());
+    }//GEN-LAST:event_jButEstadisticasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -416,18 +393,14 @@ public class formArbol extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButConsultar;
-    private javax.swing.JButton jButLimpiar;
-    private javax.swing.JButton jButRegistrar;
-    private javax.swing.JComboBox<String> jCBDepartamento;
-    private javax.swing.JComboBox<String> jCBPrioridad;
-    private javax.swing.JComboBox<String> jCBTipo;
+    private javax.swing.JButton jButBuscar;
+    private javax.swing.JButton jButEstadisticas;
+    private javax.swing.JButton jButInorden;
+    private javax.swing.JButton jButPosorden;
+    private javax.swing.JButton jButPreorden;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JMenuItem jMIRM6;
     private javax.swing.JMenuItem jMISP6;
@@ -435,10 +408,12 @@ public class formArbol extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextArea jTAResultado;
     private javax.swing.JTextField jTFDescripcion;
     private javax.swing.JTextField jTFFecha;
     private javax.swing.JTextField jTFFolio;
     private javax.swing.JTextField jTFNombre;
-    private javax.swing.JTable jTabSolicitudes;
+    private javax.swing.JTable jTabArbol;
     // End of variables declaration//GEN-END:variables
 }
