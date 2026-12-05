@@ -7,7 +7,9 @@ package Clases;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JTextArea;
 /**
  *
  * @author Andre
@@ -25,7 +27,9 @@ public class Sistema {
     private Queue<Solicitud> colaBaja;
 
     //modulo 3: historial de resueltas
-    private LinkedList<Solicitud> listaResueltas;
+    private LinkedList<Solicitud> listaResueltas;  
+    private NodeLinkedList nodoRecorrido;
+    private int posRecorrido;
 
     //modulo 4: historial de operaciones
     private Stack<String> pilaOperaciones;
@@ -41,8 +45,9 @@ public class Sistema {
         colaAlta = new Queue(15);
         colaMedia = new Queue(15);
         colaBaja = new Queue(15);
-
         listaResueltas = new LinkedList();
+        nodoRecorrido = null;
+        posRecorrido = -1;
         pilaOperaciones = new Stack(50);
         arbol = new Tree();
 
@@ -202,6 +207,162 @@ public class Sistema {
         this.registrar(new Solicitud(104, "Pedro Mora", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "04/12/2026"));
     }
 
+     //MODULO 3: ATENCION Y SEGUIMIENTO
+    //regresa la solicitud que esta en la posicion pos del combo (la 1 es la primera) con ese estado
+    //solo cuenta las que no estan en la cola
+    private Solicitud solicitudDelCombo(String estado, int pos) {
+        int n = 0;
+        for (int i = 0; i < cont; i++) {
+            if (arreglo[i].getEstado().equals(estado) && !arreglo[i].isEnCola()) {
+                n++;
+                if (n == pos) {
+                    return arreglo[i];
+                }
+            }
+        }
+        return null;
+    }
+
+    //llena el combo con folio - nombre de las solicitudes de ese estado
+    public void llenarComboPorEstado(JComboBox oJCB, String estado) {
+        DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
+
+        oModelo.addElement("---------");
+        for (int i = 0; i < cont; i++) {
+            if (arreglo[i].getEstado().equals(estado) && !arreglo[i].isEnCola()) {
+                oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());
+            }
+        }
+        oJCB.setModel(oModelo);
+    }
+
+    //pos es el getSelectedIndex() del combo de pendientes
+    public boolean iniciarAtencion(int pos) {
+        Solicitud oSol = solicitudDelCombo("Pendiente", pos);
+
+        if (oSol == null) {
+            JOptionPane.showMessageDialog(null, "Selecciona una solicitud pendiente");
+            return false;
+        }
+        oSol.setEstado("En atención");
+        this.apilarOperacion("Inicio de atencion - Folio " + oSol.getFolio());
+        JOptionPane.showMessageDialog(null, "Atencion iniciada para el folio " + oSol.getFolio());
+        return true;
+    }
+
+    //pos es el getSelectedIndex() del combo de en atencion
+    public boolean resolverSolicitud(int pos, String solucion) {
+        Solicitud oSol = solicitudDelCombo("En atención", pos);
+
+        if (oSol == null) {
+            JOptionPane.showMessageDialog(null, "Selecciona una solicitud en atencion");
+            return false;
+        }
+        if (solucion.equals("")) {
+            JOptionPane.showMessageDialog(null, "Escribe la solucion o actividad realizada");
+            return false;
+        }
+        oSol.setSolucion(solucion);
+        oSol.setEstado("Resuelta");
+        //se agrega al final de la lista enlazada
+        listaResueltas.rightInsert(oSol);
+        this.apilarOperacion("Resolucion - Folio " + oSol.getFolio());
+
+        //la lista cambio, el recorrido empieza de nuevo
+        nodoRecorrido = null;
+        posRecorrido = -1;
+
+        JOptionPane.showMessageDialog(null, "Solicitud resuelta y agregada al historial");
+        return true;
+    }
+
+    //dibuja la lista: fila 0 primero/ultimo, fila 1 folio y enlace, fila 2 nodo actual del recorrido
+    public void mostrarLista(JTable tabla) {
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        oModelo.setColumnCount(listaResueltas.countNodes());
+        oModelo.setRowCount(3);
+
+        NodeLinkedList aux = listaResueltas.getHead();
+        int i = 0;
+
+        while (aux != null) {
+            Solicitud oSol = (Solicitud) aux.getData();
+
+            if (aux == listaResueltas.getHead() && aux == listaResueltas.getTail()) {
+                oModelo.setValueAt("PRIMERO / ULTIMO", 0, i);
+            } else if (aux == listaResueltas.getHead()) {
+                oModelo.setValueAt("PRIMERO", 0, i);
+            } else if (aux == listaResueltas.getTail()) {
+                oModelo.setValueAt("ULTIMO", 0, i);
+            } else {
+                oModelo.setValueAt("", 0, i);
+            }
+
+            if (aux.getLink() == null) {
+                oModelo.setValueAt(oSol.getFolio() + " -> null", 1, i);
+            } else {
+                oModelo.setValueAt(oSol.getFolio() + " ->", 1, i);
+            }
+
+            if (i == posRecorrido) {
+                oModelo.setValueAt("ACTUAL", 2, i);
+            } else {
+                oModelo.setValueAt("", 2, i);
+            }
+
+            aux = aux.getLink();
+            i++;
+        }
+    }
+
+    //cada vez que se llama avanza un nodo, al pasar el ultimo avisa y empieza de nuevo
+    public void recorrerLista(JTable tabla, JTextArea area) {
+        if (listaResueltas.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La lista esta vacia");
+        } else {
+            if (nodoRecorrido == null) {
+                nodoRecorrido = listaResueltas.getHead();
+                posRecorrido = 0;
+            } else {
+                nodoRecorrido = nodoRecorrido.getLink();
+                posRecorrido++;
+            }
+
+            if (nodoRecorrido == null) {
+                posRecorrido = -1;
+                area.setText("");
+                JOptionPane.showMessageDialog(null, "Llegaste al final de la lista");
+            } else {
+                Solicitud oSol = (Solicitud) nodoRecorrido.getData();
+                area.setText("Nodo " + (posRecorrido + 1) + " de " + listaResueltas.countNodes()
+                        + "\nFolio: " + oSol.getFolio()
+                        + "\nNombre: " + oSol.getNombre()
+                        + "\nSolucion: " + oSol.getSolucion());
+            }
+            this.mostrarLista(tabla);
+        }
+    }
+
+    //llena la tabla de resueltas recorriendo la lista
+    public void mostrarResueltas(JTable tabla) {
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        oModelo.setRowCount(listaResueltas.countNodes());
+
+        NodeLinkedList aux = listaResueltas.getHead();
+        int i = 0;
+
+        while (aux != null) {
+            Solicitud oSol = (Solicitud) aux.getData();
+            oModelo.setValueAt(oSol.getFolio(), i, 0);
+            oModelo.setValueAt(oSol.getNombre(), i, 1);
+            oModelo.setValueAt(oSol.getDepartamento(), i, 2);
+            oModelo.setValueAt(oSol.getTipo(), i, 3);
+            oModelo.setValueAt(oSol.getPrioridad(), i, 4);
+            oModelo.setValueAt(oSol.getFecha(), i, 5);
+            aux = aux.getLink();
+            i++;
+        }
+    }
     // MODULO 5: ORDENAMIENTO Y BUSQUEDA 
     //criterio: 0 = folio, 1 = nombre, 2 = prioridad
     private int comparar(Solicitud a, Solicitud b, int criterio) {

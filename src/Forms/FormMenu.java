@@ -65,7 +65,7 @@ public class FormMenu extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 204, 255));
 
-        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
+        jPanel1.setBackground(new java.awt.Color(144, 144, 197));
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 22)); // NOI18N
         jLabel1.setText("Sistema de gestión y atención de solicitudes de soporte técnico");
