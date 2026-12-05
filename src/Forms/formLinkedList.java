@@ -5,6 +5,9 @@
 package Forms;
 // 3ER FORM
 
+import javax.swing.JOptionPane;
+
+
 
 /**
  *
@@ -27,6 +30,12 @@ public class formLinkedList extends javax.swing.JFrame {
         this.setResizable(false);
     }
 
+     private void actualizar() {
+        oFM.oSis.llenarComboPorEstado(this.jCBPendientes, "Pendiente");
+        oFM.oSis.llenarComboPorEstado(this.jCBEnAtencion, "En atención");
+        oFM.oSis.mostrarLista(this.jTabLista);
+        oFM.oSis.mostrarResueltas(this.jTabResueltas);
+    }
     
 
     /**
@@ -144,32 +153,25 @@ public class formLinkedList extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 88, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addGroup(jPanel1Layout.createSequentialGroup()
-                                            .addGap(73, 73, 73)
-                                            .addComponent(jButResolver))
-                                        .addComponent(jCBEnAtencion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jCBPendientes, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jButRecorrer, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(248, 248, 248)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE))
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel1))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jCBEnAtencion, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jCBPendientes, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jButRecorrer, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(176, 176, 176)
+                        .addGap(184, 184, 184)
                         .addComponent(jButIniciar, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(18, 18, 18)
+                        .addComponent(jButResolver)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -198,11 +200,11 @@ public class formLinkedList extends javax.swing.JFrame {
                             .addComponent(jLabel5)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButIniciar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButResolver)
-                            .addComponent(jButRecorrer))
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jButRecorrer)
+                                .addComponent(jButIniciar)))
                         .addGap(18, 18, 18))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -253,29 +255,39 @@ public class formLinkedList extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-      
+        this.actualizar();
     }//GEN-LAST:event_formWindowActivated
 
     private void jMIRM3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM3ActionPerformed
-      
+         this.dispose();
     }//GEN-LAST:event_jMIRM3ActionPerformed
 
     private void jMISP3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP3ActionPerformed
-      
+       if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_jMISP3ActionPerformed
 
     private void jButRecorrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRecorrerActionPerformed
-
+        //cada clic avanza un nodo y muestra su solucion en el JTextArea
+        oFM.oSis.recorrerLista(this.jTabLista, this.jTASolucion);
        
 
     }//GEN-LAST:event_jButRecorrerActionPerformed
 
     private void jButIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButIniciarActionPerformed
-      
+         //iniciarAtencion valida el combo y muestra el mensaje de confirmacion
+        if (oFM.oSis.iniciarAtencion(this.jCBPendientes.getSelectedIndex())) {
+            this.actualizar();
+        }
     }//GEN-LAST:event_jButIniciarActionPerformed
 
     private void jButResolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButResolverActionPerformed
-
+         //resolverSolicitud valida el combo y que la solucion no este vacia
+        if (oFM.oSis.resolverSolicitud(this.jCBEnAtencion.getSelectedIndex(), this.jTASolucion.getText())) {
+            this.jTASolucion.setText("");
+            this.actualizar();
+        }
        
     }//GEN-LAST:event_jButResolverActionPerformed
 

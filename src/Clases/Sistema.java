@@ -223,7 +223,7 @@ public class Sistema {
         return null;
     }
 
-    //llena el combo con folio - nombre de las solicitudes de ese estado
+    //llena el combo con folio ( nombre de las solicitudes de ese estado)
     public void llenarComboPorEstado(JComboBox oJCB, String estado) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
 
@@ -278,8 +278,14 @@ public class Sistema {
 
     //dibuja la lista: fila 0 primero/ultimo, fila 1 folio y enlace, fila 2 nodo actual del recorrido
     public void mostrarLista(JTable tabla) {
-        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
-        oModelo.setColumnCount(listaResueltas.countNodes());
+          DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+
+        //countNodes muestra un mensaje si la lista esta vacia, por eso se revisa antes
+        int total = 0;
+        if (!listaResueltas.isEmpty()) {
+            total = listaResueltas.countNodes();
+        }
+        oModelo.setColumnCount(total);
         oModelo.setRowCount(3);
 
         NodeLinkedList aux = listaResueltas.getHead();
@@ -345,8 +351,13 @@ public class Sistema {
 
     //llena la tabla de resueltas recorriendo la lista
     public void mostrarResueltas(JTable tabla) {
-        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
-        oModelo.setRowCount(listaResueltas.countNodes());
+         DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+
+        int total = 0;
+        if (!listaResueltas.isEmpty()) {
+            total = listaResueltas.countNodes();
+        }
+        oModelo.setRowCount(total);
 
         NodeLinkedList aux = listaResueltas.getHead();
         int i = 0;
@@ -363,6 +374,7 @@ public class Sistema {
             i++;
         }
     }
+    
     // MODULO 5: ORDENAMIENTO Y BUSQUEDA 
     //criterio: 0 = folio, 1 = nombre, 2 = prioridad
     private int comparar(Solicitud a, Solicitud b, int criterio) {
