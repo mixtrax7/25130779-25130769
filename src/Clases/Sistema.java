@@ -202,4 +202,187 @@ public class Sistema {
         this.registrar(new Solicitud(104, "Pedro Mora", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "04/12/2026"));
     }
 
+    // MODULO 5: ORDENAMIENTO Y BUSQUEDA 
+    //criterio: 0 = folio, 1 = nombre, 2 = prioridad
+    private int comparar(Solicitud a, Solicitud b, int criterio) {
+        if (criterio == 0) {
+            return a.getFolio() - b.getFolio();
+        } else if (criterio == 1) {
+            return compararTexto(a.getNombre(), b.getNombre());
+        } else {
+            return valorPrioridad(a.getPrioridad()) - valorPrioridad(b.getPrioridad());
+        }
+    }
+
+    //alta primero luego media y luego baja
+    private int valorPrioridad(String prioridad) {
+        if (prioridad.equals("Alta")) {
+            return 1;
+        } else if (prioridad.equals("Media")) {
+            return 2;
+        }
+        return 3;
+    }
+
+    //compara texto caracter por caracter sin importar mayusculas
+    private int compararTexto(String a, String b) {
+        int n = a.length();
+        if (b.length() < n) {
+            n = b.length();
+        }
+        for (int i = 0; i < n; i++) {
+            char c1 = minuscula(a.charAt(i));
+            char c2 = minuscula(b.charAt(i));
+            if (c1 != c2) {
+                return c1 - c2;
+            }
+        }
+        return a.length() - b.length();
+    }
+
+    private char minuscula(char c) {
+        if (c >= 65 && c <= 90) {
+            return (char) (c + 32);
+        }
+        return c;
+    }
+
+    private void intercambiar(int i, int j) {
+        Solicitud aux = arreglo[i];
+        arreglo[i] = arreglo[j];
+        arreglo[j] = aux;
+    }
+
+    //SHELL SORT
+    public void shellSort(int criterio) {
+        for (int salto = cont / 2; salto > 0; salto /= 2) {
+            for (int i = salto; i < cont; i++) {
+                Solicitud aux = arreglo[i];
+                int j = i;
+                while (j >= salto && comparar(arreglo[j - salto], aux, criterio) > 0) {
+                    arreglo[j] = arreglo[j - salto];
+                    j -= salto;
+                }
+                arreglo[j] = aux;
+            }
+        }
+    }
+
+    //QUICK SORT NO RECURSIVO
+    public void quickSort(int criterio) {
+        if (cont < 2) {
+            return;
+        }
+        Stack<Integer> pila = new Stack(cont * 2);
+        pila.push(0);
+        pila.push(cont - 1);
+
+        while (!pila.isEmpty()) {
+            //se saca en el orden inverso en que se metio
+            int fin = pila.pop();
+            int ini = pila.pop();
+
+            int p = particion(ini, fin, criterio);
+
+            //solo se apilan los subarreglos con 2 o mas elementos
+            if (ini < p - 1) {
+                pila.push(ini);
+                pila.push(p - 1);
+            }
+            if (p + 1 < fin) {
+                pila.push(p + 1);
+                pila.push(fin);
+            }
+        }
+    }
+
+    //el pivote es el ultimo elemento regresa su posicion final
+    private int particion(int ini, int fin, int criterio) {
+        Solicitud pivote = arreglo[fin];
+        int i = ini - 1;
+        for (int j = ini; j < fin; j++) {
+            if (comparar(arreglo[j], pivote, criterio) <= 0) {
+                i++;
+                intercambiar(i, j);
+            }
+        }
+        intercambiar(i + 1, fin);
+        return i + 1;
+    }
+
+    //BUSQUEDAS
+    //secuencial por folio: regresa la posicion o -1
+    public int buscarFolioSecuencial(int folio) {
+        return buscarPosFolio(folio);
+    }
+
+    //el arreglo debe estar ordenado por folio
+    public boolean ordenadoPorFolio() {
+        for (int i = 0; i < cont - 1; i++) {
+            if (arreglo[i].getFolio() > arreglo[i + 1].getFolio()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int buscarFolioBinaria(int folio) {
+        int ini = 0;
+        int fin = cont - 1;
+        while (ini <= fin) {
+            int medio = (ini + fin) / 2;
+            if (arreglo[medio].getFolio() == folio) {
+                return medio;
+            } else if (arreglo[medio].getFolio() < folio) {
+                ini = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        return -1;
+    }
+
+    //secuencial por nombre criterio 1 o tipo de problema criterio 2
+    //regresa un arreglo del tamaño exacto de coincidencias puede ser de tamaño 0
+    public Solicitud[] buscarTextoSecuencial(int criterio, String dato) {
+        int total = 0;
+        for (int i = 0; i < cont; i++) {
+            if (coincide(arreglo[i], criterio, dato)) {
+                total++;
+            }
+        }
+        Solicitud[] res = new Solicitud[total];
+        int k = 0;
+        for (int i = 0; i < cont; i++) {
+            if (coincide(arreglo[i], criterio, dato)) {
+                res[k++] = arreglo[i];
+            }
+        }
+        return res;
+    }
+
+    private boolean coincide(Solicitud oSol, int criterio, String dato) {
+        if (criterio == 1) {
+            return compararTexto(oSol.getNombre(), dato) == 0;
+        }
+        return compararTexto(oSol.getTipo(), dato) == 0;
+    }
+
+    //muestra en la JTable un arreglo de solicitudes para resultados de busqueda
+    public void mostrarTablaResultados(JTable tabla, Solicitud[] res) {
+        DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
+        oModelo.setRowCount(res.length);
+
+        for (int i = 0; i < res.length; i++) {
+            oModelo.setValueAt(res[i].getFolio(), i, 0);
+            oModelo.setValueAt(res[i].getNombre(), i, 1);
+            oModelo.setValueAt(res[i].getDescripcion(), i, 2);
+            oModelo.setValueAt(res[i].getTipo(), i, 3);
+            oModelo.setValueAt(res[i].getPrioridad(), i, 4);
+            oModelo.setValueAt(res[i].getDepartamento(), i, 5);
+            oModelo.setValueAt(res[i].getFecha(), i, 6);
+            oModelo.setValueAt(res[i].getEstado(), i, 7);
+        }
+    }
+
 }
