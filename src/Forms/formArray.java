@@ -88,8 +88,12 @@ public class formArray extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabSolicitudes = new javax.swing.JTable();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMIRegresarMenu = new javax.swing.JMenuItem();
+        jMISalirPrograma = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
                 formWindowActivated(evt);
@@ -169,8 +173,6 @@ public class formArray extends javax.swing.JFrame {
             }
         });
         jTabSolicitudes.setShowGrid(true);
-        jTabSolicitudes.setShowHorizontalLines(true);
-        jTabSolicitudes.setShowVerticalLines(true);
         jScrollPane1.setViewportView(jTabSolicitudes);
         if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
             jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(200);
@@ -215,7 +217,7 @@ public class formArray extends javax.swing.JFrame {
                             .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(64, 64, 64)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -224,7 +226,7 @@ public class formArray extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(41, Short.MAX_VALUE))
+                        .addContainerGap(18, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
@@ -260,6 +262,28 @@ public class formArray extends javax.swing.JFrame {
                             .addComponent(jButLimpiar))
                         .addGap(40, 40, 40))))
         );
+
+        jMenu1.setText("MENÚ");
+
+        jMIRegresarMenu.setText("REGRESAR AL MENÚ");
+        jMIRegresarMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMIRegresarMenuActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMIRegresarMenu);
+
+        jMISalirPrograma.setText("SALIR DEL PROGRAMA");
+        jMISalirPrograma.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMISalirProgramaActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMISalirPrograma);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -344,6 +368,17 @@ public class formArray extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabSolicitudes);
     }//GEN-LAST:event_formWindowActivated
 
+    private void jMISalirProgramaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISalirProgramaActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISalirProgramaActionPerformed
+
+    private void jMIRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarMenuActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRegresarMenuActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -383,6 +418,10 @@ public class formArray extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JMenuItem jMIRegresarMenu;
+    private javax.swing.JMenuItem jMISalirPrograma;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFDescripcion;
