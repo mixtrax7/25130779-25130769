@@ -4,12 +4,14 @@
  */
 package Forms;
 
+import javax.swing.JOptionPane;
+
 /**
  *
- * @author Andre
+ * @author Karol
  */
 public class FormMenu extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMenu.class.getName());
 
     /**
@@ -17,10 +19,9 @@ public class FormMenu extends javax.swing.JFrame {
      */
     public FormMenu() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
-    
-    //AHH almost almost
-    //Alee is a stupid bitch ass nigga
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -31,45 +32,165 @@ public class FormMenu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jCBMenu = new javax.swing.JComboBox<>();
+        jButAbrir = new javax.swing.JButton();
+        jButSalir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Panam Sports");
+        setBackground(new java.awt.Color(0, 204, 255));
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/Images/Logo2.png")).getImage());
 
-        jMenu1.setText("File");
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jMenuItem1.setText("REGISTRAR");
-        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
-        jMenu1.add(jMenuItem1);
+        jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 22)); // NOI18N
+        jLabel1.setText("Sistema de gestión y atención de solicitudes de soporte técnico");
 
-        jMenuBar1.add(jMenu1);
+        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+        jLabel3.setText("¿Qué desea registrar hoy? Elíjalo y presione Abrir");
 
-        jMenu2.setText("Edit");
-        jMenuBar1.add(jMenu2);
+        jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro de solicitudes", "Organización de solicitudes pendientes", "Atención y seguimiento", "Historial de operaciones", "Consulta, búsqueda y ordenamiento", "Índice de solicitudes y estadísticas", "Mapa de conexiones de la institución" }));
+        jCBMenu.addActionListener(this::jCBMenuActionPerformed);
 
-        setJMenuBar(jMenuBar1);
+        jButAbrir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButAbrir.setText("Abrir");
+        jButAbrir.addActionListener(this::jButAbrirActionPerformed);
+
+        jButSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButSalir.setText("Salir");
+        jButSalir.addActionListener(this::jButSalirActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(132, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(114, 114, 114))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(237, 237, 237)
+                        .addComponent(jLabel3))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(203, 203, 203)
+                        .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButAbrir)
+                    .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jButSalir)
+                .addContainerGap(123, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 277, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        this.setVisible(false); 
-       formRegistro frm = new formRegistro(); 
-       frm.setVisible(true); 
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    private void jButAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAbrirActionPerformed
+        try {
+            //toma el dato que seleccionó el ususario en el combo box
+            String opc = (String) this.jCBMenu.getSelectedItem();
+
+            //evalua cual fue la opcion del usuario para abrir su respectivo formulario
+            //si no seleccionó nada y lo dejo en la opcion de ejemplo, le pide que seleccione una
+            switch (opc) {
+                case "Registro de solicitudes":
+                    formRegistro frmRgst = new formRegistro();
+                    frmRgst.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Organización de solicitudes pendientes":
+                    formCola frmCol = new formCola();
+                    frmCol.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Atención y seguimiento":
+                    formAtencion frmAtcn = new formAtencion();
+                    frmAtcn.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Historial de operaciones":
+                    formPila frmPil = new formPila();
+                    frmPil.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Consulta, búsqueda y ordenamiento":
+                    formBusqueda frmBsqd = new formBusqueda();
+                    frmBsqd.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Índice de solicitudes y estadísticas":
+                    formArbol frmArbl = new formArbol();
+                    frmArbl.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Mapa de conexiones de la institución":
+                    formGrafo frmGrf = new formGrafo();
+                    frmGrf.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                default:
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
+                    return;
+            }
+            // si algo llega a fallar salta la excepcion
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrió un error, vuelvalo a intentar" + ex.getMessage());
+        }
+    }//GEN-LAST:event_jButAbrirActionPerformed
+
+    private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jButSalirActionPerformed
+
+    private void jCBMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBMenuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -81,12 +202,7 @@ public class FormMenu extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
+            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
@@ -97,9 +213,11 @@ public class FormMenu extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JButton jButAbrir;
+    private javax.swing.JButton jButSalir;
+    private javax.swing.JComboBox<String> jCBMenu;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
