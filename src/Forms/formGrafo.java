@@ -5,7 +5,6 @@
 package Forms;
 // 7TO FORM
 
-
 import Clases.Graph;
 import Clases.PanelGrafo;
 import javax.swing.JOptionPane;
@@ -31,10 +30,10 @@ public class formGrafo extends javax.swing.JFrame {
         this.oFM = oFM;
         this.setLocationRelativeTo(null);
         this.setResizable(false);
-        
+
         oGrafo = new Graph();
         oPanel = new PanelGrafo(oGrafo);
-        
+
         //metemos el panel de dibujo dentro de jPanelGrafo
         jPanelGrafo.setLayout(new java.awt.BorderLayout());
         jPanelGrafo.add(oPanel, java.awt.BorderLayout.CENTER);
@@ -42,14 +41,26 @@ public class formGrafo extends javax.swing.JFrame {
         oGrafo.loadTestData();
         actualizar();
     }
-    
-     //refresca combos y dibujo
+
+    //refresca combos y dibujo
     private void actualizar() {
         oGrafo.fillCombo(jCBV1);
         oGrafo.fillCombo(jCBV2);
         oPanel.repaint();
     }
-    
+
+    //convierte el recorrido a texto: A -> B -> C
+    private String ordenATexto(int[] orden) {
+        String res = "";
+        for (int i = 0; i < orden.length; i++) {
+            res += oGrafo.getName(orden[i]);
+            if (i < orden.length - 1) {
+                res += " -> ";
+            }
+        }
+        return res;
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -273,16 +284,47 @@ public class formGrafo extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButBuscarGrafoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarGrafoActionPerformed
+        try {
+            int a = this.jCBV1.getSelectedIndex() - 1;
+            int b = this.jCBV2.getSelectedIndex() - 1;
 
+            if (a < 0 || b < 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona origen y destino");
+            } else if (oGrafo.existsConnection(a, b)) {
+                JOptionPane.showMessageDialog(rootPane, "SI existe conexion entre "
+                        + oGrafo.getName(a) + " y " + oGrafo.getName(b));
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "NO existe conexion entre "
+                        + oGrafo.getName(a) + " y " + oGrafo.getName(b));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error al buscar la conexion");
+        }
 
     }//GEN-LAST:event_jButBuscarGrafoActionPerformed
 
     private void jButBFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBFSActionPerformed
+        try {
+            int inicio = this.jCBV1.getSelectedIndex() - 1;
 
+            if (oGrafo.isEmpty()) {
+                JOptionPane.showMessageDialog(rootPane, "El grafo está vacio");
+            } else if (inicio < 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona el vértice de origen");
+            } else {
+                int[] orden = oGrafo.bfs(inicio);
+                this.oPanel.setRecorrido(orden);
+                this.jTAResultado.setText("BFS: " + ordenATexto(orden));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error al ejecutar BFS");
+        }
     }//GEN-LAST:event_jButBFSActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
-
+        this.oPanel.setRecorrido(null);
+        this.jTAResultado.setText("");
+        this.jTFNombreGrafo.setText("");
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -301,15 +343,50 @@ public class formGrafo extends javax.swing.JFrame {
     }//GEN-LAST:event_jMISP7ActionPerformed
 
     private void jButAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAgregarActionPerformed
-        // TODO add your handling code here:
+
+        try {
+            if (oGrafo.addVertex(this.jTFNombreGrafo.getText())) {
+                this.jTFNombreGrafo.setText("");
+                this.actualizar();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "No se pudo agregar el vertice");
+        }
+
     }//GEN-LAST:event_jButAgregarActionPerformed
 
     private void jButConectarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConectarActionPerformed
-        // TODO add your handling code here:
+        try {
+            int a = this.jCBV1.getSelectedIndex() - 1;
+            int b = this.jCBV2.getSelectedIndex() - 1;
+
+            if (a < 0 || b < 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona los dos vertices a conectar");
+            } else if (oGrafo.connect(a, b)) {
+                this.oPanel.repaint();
+                JOptionPane.showMessageDialog(rootPane, "Conexion creada");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "No se pudo crear la conexion");
+        }
     }//GEN-LAST:event_jButConectarActionPerformed
 
     private void jButDFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDFSActionPerformed
-        // TODO add your handling code here:
+        try {
+            int inicio = this.jCBV1.getSelectedIndex() - 1;
+
+            if (oGrafo.isEmpty()) {
+                JOptionPane.showMessageDialog(rootPane, "El grafo está vacio");
+            } else if (inicio < 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona el vértice de origen");
+            } else {
+                int[] orden = oGrafo.dfs(inicio);
+                this.oPanel.setRecorrido(orden);
+                this.jTAResultado.setText("DFS: " + ordenATexto(orden));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error al ejecutar DFS");
+        }
     }//GEN-LAST:event_jButDFSActionPerformed
 
     /**
