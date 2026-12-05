@@ -6,6 +6,8 @@ package Forms;
 // 1ER FORM
 
 import Clases.Sistema;
+import Clases.Solicitud;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -26,6 +28,35 @@ public class formRegistro extends javax.swing.JFrame {
         this.oFM = oFM;
     }
 
+    //valida el formato dd/mm/aaaa usando solo charAt y length
+    private boolean fechaValida(String f) {
+        if (f.length() != 10 || f.charAt(2) != '/' || f.charAt(5) != '/') {
+            return false;
+        }
+        //todas las demas posiciones deben ser digitos ASCII 48-57
+        for (int i = 0; i < f.length(); i++) {
+            if (i != 2 && i != 5) {
+                if (f.charAt(i) < 48 || f.charAt(i) > 57) {
+                    return false;
+                }
+            }
+        }
+        int dia = (f.charAt(0) - 48) * 10 + (f.charAt(1) - 48);
+        int mes = (f.charAt(3) - 48) * 10 + (f.charAt(4) - 48);
+        return dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12;
+    }
+
+    private void limpiarCampos() {
+        this.jTFFolio.setText("");
+        this.jTFNombre.setText("");
+        this.jTFDescripcion.setText("");
+        this.jTFFecha.setText("");
+        this.jCBTipo.setSelectedIndex(0);
+        this.jCBPrioridad.setSelectedIndex(0);
+        this.jCBDepartamento.setSelectedIndex(0);
+        this.jTFFolio.requestFocus();
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -43,7 +74,7 @@ public class formRegistro extends javax.swing.JFrame {
         jTFDescripcion = new javax.swing.JTextField();
         jButLimpiar = new javax.swing.JButton();
         jTFFolio = new javax.swing.JTextField();
-        jCBTipoProblema = new javax.swing.JComboBox<>();
+        jCBTipo = new javax.swing.JComboBox<>();
         jCBPrioridad = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
         jCBDepartamento = new javax.swing.JComboBox<>();
@@ -92,7 +123,7 @@ public class formRegistro extends javax.swing.JFrame {
             }
         });
 
-        jCBTipoProblema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
+        jCBTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
 
         jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
 
@@ -140,9 +171,9 @@ public class formRegistro extends javax.swing.JFrame {
         jTabSolicitudes.setShowVerticalLines(true);
         jScrollPane1.setViewportView(jTabSolicitudes);
         if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
-            jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(150);
-            jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(150);
-            jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(200);
+            jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(200);
+            jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(200);
             jTabSolicitudes.getColumnModel().getColumn(5).setMinWidth(120);
             jTabSolicitudes.getColumnModel().getColumn(5).setPreferredWidth(120);
             jTabSolicitudes.getColumnModel().getColumn(5).setMaxWidth(120);
@@ -177,12 +208,12 @@ public class formRegistro extends javax.swing.JFrame {
                                 .addComponent(jTFDescripcion, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jTFNombre, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jTFFolio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jCBTipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(64, 64, 64)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 730, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -211,7 +242,7 @@ public class formRegistro extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel4)
-                            .addComponent(jCBTipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -246,19 +277,69 @@ public class formRegistro extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegistrarActionPerformed
-        // TODO add your handling code here:
+
+        try {
+            //validar que los campos obligatorios esten completos
+            if (this.jTFFolio.getText().isEmpty() || this.jTFNombre.getText().isEmpty()
+                    || this.jTFDescripcion.getText().isEmpty() || this.jTFFecha.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(rootPane, "Completa todos los campos");
+                return;
+            }
+            if (this.jCBTipo.getSelectedIndex() == 0 || this.jCBPrioridad.getSelectedIndex() == 0
+                    || this.jCBDepartamento.getSelectedIndex() == 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona el tipo de problema, la prioridad y el departamento");
+                return;
+            }
+
+            //si el folio no es un numero salta NumberFormatException
+            int folio = Integer.parseInt(this.jTFFolio.getText());
+            if (folio <= 0) {
+                JOptionPane.showMessageDialog(rootPane, "El folio debe ser un numero mayor a 0");
+                return;
+            }
+
+            if (!fechaValida(this.jTFFecha.getText())) {
+                JOptionPane.showMessageDialog(rootPane, "Escribe la fecha con el formato dd/mm/aaaa");
+                return;
+            }
+
+            //crear el objeto el estado inicia en pendiente
+            Solicitud oSol = new Solicitud(
+                    folio,
+                    this.jTFNombre.getText(),
+                    (String) this.jCBDepartamento.getSelectedItem(),
+                    this.jTFDescripcion.getText(),
+                    (String) this.jCBTipo.getSelectedItem(),
+                    (String) this.jCBPrioridad.getSelectedItem(),
+                    this.jTFFecha.getText());
+
+            //registrar valida arreglo lleno y folio repetido
+            if (oFM.oSis.registrar(oSol)) {
+                JOptionPane.showMessageDialog(rootPane, "Solicitud registrada con éxito");
+                oFM.oSis.mostrarTabla(this.jTabSolicitudes);
+                limpiarCampos();
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "El folio debe ser un número entero");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelva a intentar");
+        }
+
     }//GEN-LAST:event_jButRegistrarActionPerformed
 
     private void jButConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsultarActionPerformed
-        // TODO add your handling code here:
+        if (oFM.oSis.getCont() == 0) {
+            JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
+        }
+        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
     }//GEN-LAST:event_jButConsultarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
-        // TODO add your handling code here:
+        limpiarCampos();
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-        // TODO add your handling code here:
+        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
     }//GEN-LAST:event_formWindowActivated
 
     /**
@@ -292,7 +373,7 @@ public class formRegistro extends javax.swing.JFrame {
     private javax.swing.JButton jButRegistrar;
     private javax.swing.JComboBox<String> jCBDepartamento;
     private javax.swing.JComboBox<String> jCBPrioridad;
-    private javax.swing.JComboBox<String> jCBTipoProblema;
+    private javax.swing.JComboBox<String> jCBTipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

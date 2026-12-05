@@ -63,9 +63,7 @@ public class FormMenu extends javax.swing.JFrame {
         jButSalir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Panam Sports");
         setBackground(new java.awt.Color(0, 204, 255));
-        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/Images/Logo2.png")).getImage());
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
