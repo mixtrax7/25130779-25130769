@@ -3,21 +3,58 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Forms;
-//4TO FORM
+// 4TO FORM
+
+import Clases.Sistema;
+import Clases.Solicitud;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Alee
  */
+//ANDRE BALAREZO RODRIGUEZ
+//MONICA ALEJANDRA BETANCOURT JIMENEZ
 public class formPila extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formPila.class.getName());
     public FormMenu oFM;
+
     /**
-     * Creates new form formpila
+     * Creates new form formRegistro
      */
     public formPila(FormMenu oFM) {
         initComponents();
         this.oFM = oFM;
+    }
+
+    //valida el formato dd/mm/aaaa usando solo charAt y length
+    private boolean fechaValida(String f) {
+        if (f.length() != 10 || f.charAt(2) != '/' || f.charAt(5) != '/') {
+            return false;
+        }
+        //todas las demas posiciones deben ser digitos ASCII 48-57
+        for (int i = 0; i < f.length(); i++) {
+            if (i != 2 && i != 5) {
+                if (f.charAt(i) < 48 || f.charAt(i) > 57) {
+                    return false;
+                }
+            }
+        }
+        int dia = (f.charAt(0) - 48) * 10 + (f.charAt(1) - 48);
+        int mes = (f.charAt(3) - 48) * 10 + (f.charAt(4) - 48);
+        return dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12;
+    }
+
+    private void limpiarCampos() {
+        this.jTFFolio.setText("");
+        this.jTFNombre.setText("");
+        this.jTFDescripcion.setText("");
+        this.jTFFecha.setText("");
+        this.jCBTipo.setSelectedIndex(0);
+        this.jCBPrioridad.setSelectedIndex(0);
+        this.jCBDepartamento.setSelectedIndex(0);
+        this.jTFFolio.requestFocus();
     }
 
     /**
@@ -29,21 +66,279 @@ public class formPila extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jButRegistrar = new javax.swing.JButton();
+        jTFNombre = new javax.swing.JTextField();
+        jButConsultar = new javax.swing.JButton();
+        jTFDescripcion = new javax.swing.JTextField();
+        jButLimpiar = new javax.swing.JButton();
+        jTFFolio = new javax.swing.JTextField();
+        jCBTipo = new javax.swing.JComboBox<>();
+        jCBPrioridad = new javax.swing.JComboBox<>();
+        jLabel1 = new javax.swing.JLabel();
+        jCBDepartamento = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jTFFecha = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTabSolicitudes = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+        });
+
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
+
+        jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel6.setText("DEPARTAMENTO:");
+
+        jButRegistrar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButRegistrar.setText("REGISTRAR");
+        jButRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButRegistrarActionPerformed(evt);
+            }
+        });
+
+        jButConsultar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButConsultar.setText("CONSULTAR");
+        jButConsultar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButConsultarActionPerformed(evt);
+            }
+        });
+
+        jButLimpiar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButLimpiar.setText("LIMPIAR");
+        jButLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButLimpiarActionPerformed(evt);
+            }
+        });
+
+        jCBTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
+
+        jCBPrioridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
+
+        jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel1.setText("FOLIO:");
+
+        jCBDepartamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Sistemas", "Contabilidad", "Recursos Humanos", "Direccion", "Ventas" }));
+
+        jLabel2.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel2.setText("DESCRIPCIÓN:");
+
+        jLabel7.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel7.setText("FECHA:");
+
+        jLabel3.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel3.setText("NOMBRE:");
+
+        jLabel4.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel4.setText("TIPO DE PROBLEMA:");
+
+        jLabel5.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
+        jLabel5.setText("PRIORIDAD:");
+
+        jTabSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA", "ESTADO"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTabSolicitudes.setShowGrid(true);
+        jScrollPane1.setViewportView(jTabSolicitudes);
+        if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
+            jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(200);
+            jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(200);
+            jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(200);
+            jTabSolicitudes.getColumnModel().getColumn(5).setMinWidth(120);
+            jTabSolicitudes.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTabSolicitudes.getColumnModel().getColumn(5).setMaxWidth(120);
+        }
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButRegistrar)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButConsultar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel1))
+                        .addGap(36, 36, 36)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jTFDescripcion, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jTFNombre, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jTFFolio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(64, 64, 64)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(41, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(jTFFolio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(22, 22, 22)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(jTFNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTFDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(jCBTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5))
+                        .addGap(19, 19, 19)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel6))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButRegistrar)
+                            .addComponent(jButConsultar)
+                            .addComponent(jButLimpiar))
+                        .addGap(40, 40, 40))))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegistrarActionPerformed
+
+        try {
+            //validar que los campos obligatorios esten completos
+            if (this.jTFFolio.getText().isEmpty() || this.jTFNombre.getText().isEmpty()
+                    || this.jTFDescripcion.getText().isEmpty() || this.jTFFecha.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(rootPane, "Completa todos los campos");
+                return;
+            }
+            if (this.jCBTipo.getSelectedIndex() == 0 || this.jCBPrioridad.getSelectedIndex() == 0
+                    || this.jCBDepartamento.getSelectedIndex() == 0) {
+                JOptionPane.showMessageDialog(rootPane, "Selecciona el tipo de problema, la prioridad y el departamento");
+                return;
+            }
+
+            //si el folio no es un numero salta NumberFormatException
+            int folio = Integer.parseInt(this.jTFFolio.getText());
+            if (folio <= 0) {
+                JOptionPane.showMessageDialog(rootPane, "El folio debe ser un numero mayor a 0");
+                return;
+            }
+
+            if (!fechaValida(this.jTFFecha.getText())) {
+                JOptionPane.showMessageDialog(rootPane, "Escribe la fecha con el formato dd/mm/aaaa");
+                return;
+            }
+
+            //crear el objeto el estado inicia en pendiente
+            Solicitud oSol = new Solicitud(
+                    folio,
+                    this.jTFNombre.getText(),
+                    (String) this.jCBDepartamento.getSelectedItem(),
+                    this.jTFDescripcion.getText(),
+                    (String) this.jCBTipo.getSelectedItem(),
+                    (String) this.jCBPrioridad.getSelectedItem(),
+                    this.jTFFecha.getText());
+
+            //registrar valida arreglo lleno y folio repetido
+            if (oFM.oSis.registrar(oSol)) {
+                JOptionPane.showMessageDialog(rootPane, "Solicitud registrada con éxito");
+                oFM.oSis.mostrarTabla(this.jTabSolicitudes);
+                limpiarCampos();
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "El folio debe ser un número entero");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelva a intentar");
+        }
+
+    }//GEN-LAST:event_jButRegistrarActionPerformed
+
+    private void jButConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsultarActionPerformed
+        if (oFM.oSis.getCont() == 0) {
+            JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
+        }
+        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
+    }//GEN-LAST:event_jButConsultarActionPerformed
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        limpiarCampos();
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        oFM.oSis.mostrarTabla(this.jTabSolicitudes);
+    }//GEN-LAST:event_formWindowActivated
 
     /**
      * @param args the command line arguments
@@ -71,5 +366,25 @@ public class formPila extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButConsultar;
+    private javax.swing.JButton jButLimpiar;
+    private javax.swing.JButton jButRegistrar;
+    private javax.swing.JComboBox<String> jCBDepartamento;
+    private javax.swing.JComboBox<String> jCBPrioridad;
+    private javax.swing.JComboBox<String> jCBTipo;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTFDescripcion;
+    private javax.swing.JTextField jTFFecha;
+    private javax.swing.JTextField jTFFolio;
+    private javax.swing.JTextField jTFNombre;
+    private javax.swing.JTable jTabSolicitudes;
     // End of variables declaration//GEN-END:variables
 }
