@@ -137,7 +137,6 @@ public class formCola extends javax.swing.JFrame {
             }
         ));
         jTabCola.setShowGrid(true);
-        jTabCola.setTableHeader(null);
         jScrollPane1.setViewportView(jTabCola);
 
         jButSiguiente.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
