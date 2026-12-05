@@ -92,17 +92,17 @@ public class formRegistro extends javax.swing.JFrame {
 
         jTabRegistro.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA"
+                "FOLIO", "NOMBRE", "DESCRIPCIÓN", "PROBLEMA", "PRIORIDAD", "DEPARTAMENTO", "FECHA", "ESTADO"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -114,9 +114,12 @@ public class formRegistro extends javax.swing.JFrame {
         jTabRegistro.setShowVerticalLines(true);
         jScrollPane1.setViewportView(jTabRegistro);
         if (jTabRegistro.getColumnModel().getColumnCount() > 0) {
-            jTabRegistro.getColumnModel().getColumn(5).setMinWidth(100);
-            jTabRegistro.getColumnModel().getColumn(5).setPreferredWidth(100);
-            jTabRegistro.getColumnModel().getColumn(5).setMaxWidth(100);
+            jTabRegistro.getColumnModel().getColumn(2).setMinWidth(150);
+            jTabRegistro.getColumnModel().getColumn(2).setPreferredWidth(150);
+            jTabRegistro.getColumnModel().getColumn(2).setMaxWidth(150);
+            jTabRegistro.getColumnModel().getColumn(5).setMinWidth(120);
+            jTabRegistro.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTabRegistro.getColumnModel().getColumn(5).setMaxWidth(120);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -151,9 +154,9 @@ public class formRegistro extends javax.swing.JFrame {
                             .addComponent(jCBTipoProblema, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jCBPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jCBDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(88, 88, 88)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(48, Short.MAX_VALUE))
+                .addGap(64, 64, 64)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 730, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
