@@ -88,6 +88,10 @@ public class formPila extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabSolicitudes = new javax.swing.JTable();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMIRM4 = new javax.swing.JMenuItem();
+        jMISP4 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -222,7 +226,7 @@ public class formPila extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(41, Short.MAX_VALUE))
+                        .addContainerGap(18, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
@@ -258,6 +262,28 @@ public class formPila extends javax.swing.JFrame {
                             .addComponent(jButLimpiar))
                         .addGap(40, 40, 40))))
         );
+
+        jMenu1.setText("ME´NÚ");
+
+        jMIRM4.setText("REGRESAR AL MENÚ ");
+        jMIRM4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMIRM4ActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMIRM4);
+
+        jMISP4.setText("SALIR DEL PROGRAMA ");
+        jMISP4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMISP4ActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMISP4);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -342,6 +368,17 @@ public class formPila extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabSolicitudes);
     }//GEN-LAST:event_formWindowActivated
 
+    private void jMIRM4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM4ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRM4ActionPerformed
+
+    private void jMISP4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP4ActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISP4ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -381,6 +418,10 @@ public class formPila extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JMenuItem jMIRM4;
+    private javax.swing.JMenuItem jMISP4;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFDescripcion;

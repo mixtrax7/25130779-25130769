@@ -68,6 +68,10 @@ public class formCola extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMIRegresarMenu = new javax.swing.JMenuItem();
+        jMISalirPrograma = new javax.swing.JMenuItem();
         jPanel1 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
         jButRegistrar = new javax.swing.JButton();
@@ -88,6 +92,30 @@ public class formCola extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabSolicitudes = new javax.swing.JTable();
+        jMenuBar2 = new javax.swing.JMenuBar();
+        jMenu2 = new javax.swing.JMenu();
+        jMIRM2 = new javax.swing.JMenuItem();
+        jMISP2 = new javax.swing.JMenuItem();
+
+        jMenu1.setText("MENÚ");
+
+        jMIRegresarMenu.setText("REGRESAR AL MENÚ");
+        jMIRegresarMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMIRegresarMenuActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMIRegresarMenu);
+
+        jMISalirPrograma.setText("SALIR DEL PROGRAMA");
+        jMISalirPrograma.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMISalirProgramaActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMISalirPrograma);
+
+        jMenuBar1.add(jMenu1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -222,7 +250,7 @@ public class formCola extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(41, Short.MAX_VALUE))
+                        .addContainerGap(18, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
@@ -258,6 +286,28 @@ public class formCola extends javax.swing.JFrame {
                             .addComponent(jButLimpiar))
                         .addGap(40, 40, 40))))
         );
+
+        jMenu2.setText("MENÚ");
+
+        jMIRM2.setText("REGRESAR AL MENÚ");
+        jMIRM2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMIRM2ActionPerformed(evt);
+            }
+        });
+        jMenu2.add(jMIRM2);
+
+        jMISP2.setText("SALIR DEL PROGRAMA");
+        jMISP2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMISP2ActionPerformed(evt);
+            }
+        });
+        jMenu2.add(jMISP2);
+
+        jMenuBar2.add(jMenu2);
+
+        setJMenuBar(jMenuBar2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -342,6 +392,28 @@ public class formCola extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabSolicitudes);
     }//GEN-LAST:event_formWindowActivated
 
+    private void jMIRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarMenuActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRegresarMenuActionPerformed
+
+    private void jMISalirProgramaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISalirProgramaActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISalirProgramaActionPerformed
+
+    private void jMIRM2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM2ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMIRM2ActionPerformed
+
+    private void jMISP2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP2ActionPerformed
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_jMISP2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -381,6 +453,14 @@ public class formCola extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JMenuItem jMIRM2;
+    private javax.swing.JMenuItem jMIRegresarMenu;
+    private javax.swing.JMenuItem jMISP2;
+    private javax.swing.JMenuItem jMISalirPrograma;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuBar jMenuBar2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFDescripcion;
