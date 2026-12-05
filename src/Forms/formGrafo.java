@@ -263,7 +263,7 @@ public class formGrafo extends javax.swing.JFrame {
                         .addGap(40, 40, 40))))
         );
 
-        jMenu1.setText("File");
+        jMenu1.setText("MENÚ");
 
         jMIRM7.setText("REGRESAR AL MENÚ");
         jMIRM7.addActionListener(new java.awt.event.ActionListener() {
