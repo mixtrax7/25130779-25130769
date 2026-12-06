@@ -736,15 +736,6 @@ public class Sistema {
     }
 
     //MODULO 6
-    public Solicitud buscarPorFolio(int folio) {
-        for (int i = 0; i < cont; i++) {
-            if (arreglo[i].getFolio() == folio) {
-                return arreglo[i];
-            }
-        }
-        return null;
-    }
-
     //Recursivos sobre el arreglo
     public int contarEstado(String estado, int i) {
         if (i == cont) {

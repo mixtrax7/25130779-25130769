@@ -310,7 +310,7 @@ public class formArbol extends javax.swing.JFrame {
                 this.jTAResultado.setText("Ruta: " + arbol.ruta(arbol.getRoot(), folio, ""));
             } else {
                 this.jTAResultado.setText("Ruta: " + arbol.ruta(arbol.getRoot(), folio, "")
-                        + "\n\n" + oFM.oSis.buscarPorFolio(folio).toString());
+                        + "\n\n" + oFM.oSis.obtenerSolicitud(folio).toString());
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "Escribe un folio numerico");
