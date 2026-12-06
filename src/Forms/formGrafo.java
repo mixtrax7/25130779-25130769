@@ -126,9 +126,9 @@ public class formGrafo extends javax.swing.JFrame {
         });
 
         jCBV1.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jCBV1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", " " }));
+        jCBV1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
-        jCBV2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", " " }));
+        jCBV2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 51));

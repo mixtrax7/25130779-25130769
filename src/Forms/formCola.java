@@ -346,7 +346,7 @@ public class formCola extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAtenderActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-
+        this.actualizar();
     }//GEN-LAST:event_formWindowActivated
 
     private void jMIRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarMenuActionPerformed

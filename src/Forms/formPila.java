@@ -108,7 +108,12 @@ public class formPila extends javax.swing.JFrame {
         });
 
         jCBOperacion.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
-        jCBOperacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Hardware", "Software", "Red", "Otro" }));
+        jCBOperacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro", "Inicio de atención", "Resolución" }));
+        jCBOperacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCBOperacionActionPerformed(evt);
+            }
+        });
 
         jCBFolio.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBFolio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Alta", "Media", "Baja" }));
@@ -214,7 +219,7 @@ public class formPila extends javax.swing.JFrame {
                 .addGap(40, 40, 40))
         );
 
-        jMenu1.setText("ME´NÚ");
+        jMenu1.setText("MENÚ");
 
         jMIRM4.setText("REGRESAR AL MENÚ ");
         jMIRM4.addActionListener(new java.awt.event.ActionListener() {
@@ -299,6 +304,10 @@ public class formPila extends javax.swing.JFrame {
             System.exit(0);
         }
     }//GEN-LAST:event_jMISP4ActionPerformed
+
+    private void jCBOperacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBOperacionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBOperacionActionPerformed
 
     /**
      * @param args the command line arguments

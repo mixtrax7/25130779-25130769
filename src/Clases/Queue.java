@@ -8,7 +8,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author aa715
+ * @author Alee
  */
 public class Queue<T> {
 

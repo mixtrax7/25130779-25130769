@@ -178,12 +178,14 @@ public class Graph {
     }
 
     public void fillCombo(JComboBox oJCB) {
-        DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
-        oModelo.addElement("Seleccione aqui");
+        DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
+
+        while (oModelo.getSize() > 1) {
+            oModelo.removeElementAt(1);
+        }
         for (int i = 0; i < count; i++) {
             oModelo.addElement(names[i]);
         }
-        oJCB.setModel(oModelo);
     }
 
     //datos de prueba (hay 2 componentes desconectadas para demostrar "no hay conexion")

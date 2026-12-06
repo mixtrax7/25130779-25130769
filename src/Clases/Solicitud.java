@@ -153,7 +153,6 @@ public class Solicitud {
                 + " \nTipo: " + this.tipo
                 + " \nPrioridad: " + this.prioridad
                 + " \nFecha: " + this.fecha
-                + " \nEstado: " + this.estado
-                + this.folio + " " + this.nombre + " (" + this.prioridad + ")";
+                + " \nEstado: " + this.estado;
     }
 }

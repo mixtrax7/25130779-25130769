@@ -167,13 +167,15 @@ public class Sistema {
 
     //llena el combo con las solicitudes pendientes que aun no estan en la cola
     public void cargarComboPendientes(JComboBox oJCB) {
+        DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
         //deja solo el indice 0 
         while (oJCB.getItemCount() > 1) {
             oJCB.removeItemAt(1);
         }
         for (int i = 0; i < cont; i++) {
             if (!arreglo[i].isEnCola() && arreglo[i].getEstado().equals("Pendiente")) {
-                oJCB.addItem(arreglo[i].toString());
+                oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre()
+                        + " (" + arreglo[i].getPrioridad() + ")");
             }
         }
     }
@@ -303,13 +305,12 @@ public class Sistema {
     //llena el combo con folio nombre de las solicitudes de ese estado
     public void llenarComboPorEstado(JComboBox oJCB, String estado) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
-        oModelo.addElement("Seleccione aquí");
+
         for (int i = 0; i < cont; i++) {
             if (arreglo[i].getEstado().equals(estado) && !arreglo[i].isEnCola()) {
                 oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());
             }
         }
-        oJCB.setModel(oModelo);
     }
 
     //pos es el getSelectedIndex() del combo de pendientes
@@ -456,11 +457,13 @@ public class Sistema {
     public void llenarComboFolios(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
 
-        oModelo.addElement("Seleccione aquí");
+        while (oModelo.getSize() > 1) {
+            oModelo.removeElementAt(1);
+        }
+
         for (int i = 0; i < cont; i++) {
             oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());
         }
-        oJCB.setModel(oModelo);
     }
 
     //tipo es el getSelectedIndex() del combo de operaciones 1 registro 2 inicio 3 resolucion
@@ -492,11 +495,10 @@ public class Sistema {
         }
 
         pilaOperaciones.push(operacion);
-        pilaOperaciones.push(operacion);
         return operacion;
     }
 
-    //saca el tope de la pila, solo se quita del historial, los datos de las solicitudes no cambian
+    //saca el tope de la pila solo se quita del historial los datos de las solicitudes no cambian
     public String desapilarOperacion() {
         if (pilaOperaciones.isEmpty()) {
             JOptionPane.showMessageDialog(null, "La pila esta vacia, no hay operaciones por recuperar");
@@ -765,7 +767,7 @@ public class Sistema {
     }
 
     public String estadisticas() {
-        return "-ESTADISTICAS-"
+        return "ESTADISTICAS"
                 + "\nTotal registradas: " + this.cont
                 + "\nPendientes: " + contarEstado("Pendiente", 0)
                 + "\nEn atencion: " + contarEstado("En atención", 0)
