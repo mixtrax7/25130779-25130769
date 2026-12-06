@@ -19,24 +19,24 @@ import javax.swing.JTextField;
 public class Sistema {
 
     //atributos
-    //modulo 1: arreglo estatico y contador
+    //modulo 1 
     private Solicitud[] arreglo;
     private int cont;
 
-    //modulo 2: una cola por prioridad
+    //modulo 2 
     private Queue<Solicitud> colaAlta;
     private Queue<Solicitud> colaMedia;
     private Queue<Solicitud> colaBaja;
 
-    //modulo 3: historial de resueltas
+    //modulo 3 
     private LinkedList<Solicitud> listaResueltas;
     private NodeLinkedList nodoRecorrido;
     private int posRecorrido;
 
-    //modulo 4: historial de operaciones
+    //modulo 4 
     private Stack<String> pilaOperaciones;
 
-    //modulo 6: indice por folio
+    //modulo 6 
     public Tree<Integer> arbol;
 
     //constructor

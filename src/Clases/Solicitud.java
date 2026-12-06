@@ -149,7 +149,7 @@ public class Solicitud {
         }
     }
 
-    //llena una fila de la tabla de solicitudes de 8 columnas
+    //llena una fila de la tabla de solicitudes
     public void mostrarFila(javax.swing.JTable tabla, int fila) {
         tabla.setValueAt(this.folio, fila, 0);
         tabla.setValueAt(this.nombre, fila, 1);
