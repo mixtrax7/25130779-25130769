@@ -77,6 +77,7 @@ public class Sistema {
         return arreglo[pos];
     }
 
+    ////valida arreglo lleno y folio repetido la guarda y la agrega al arbol y a la pila
     public boolean registrar(Solicitud oSol) {
         if (cont == arreglo.length) {
             JOptionPane.showMessageDialog(null, "No caben mas solicitudes");
@@ -207,6 +208,7 @@ public class Sistema {
         return true;
     }
 
+    //saca el frente de la cola y cambia su estado a en atencion
     public Solicitud atenderCola() {
         if (oCola.isEmpty()) {
             JOptionPane.showMessageDialog(null, "La cola esta vacia");
@@ -317,6 +319,7 @@ public class Sistema {
         return true;
     }
 
+    //valida combo y solucion la pasa a resuelta y la agrega a la lista enlazada
     //pos es el getSelectedIndex() del combo de en atencion
     public boolean resolverSolicitud(int pos, String solucion) {
         Solicitud oSol = solicitudDelCombo("En atención", pos);
@@ -331,6 +334,7 @@ public class Sistema {
         }
         oSol.setSolucion(solucion);
         oSol.setEstado("Resuelta");
+
         //se agrega al final de la lista enlazada
         listaResueltas.rightInsert(oSol);
         this.apilarOperacion("Resolucion - Folio " + oSol.getFolio());
@@ -580,6 +584,7 @@ public class Sistema {
         return a.length() - b.length();
     }
 
+    //pasa a minuscula una letra mayuscula usando su codigo ASCII
     private char minuscula(char c) {
         if (c >= 65 && c <= 90) {
             return (char) (c + 32);
@@ -587,6 +592,7 @@ public class Sistema {
         return c;
     }
 
+    //intercambia dos solicitudes del arreglo de posicion
     private void intercambiar(int i, int j) {
         Solicitud aux = arreglo[i];
         arreglo[i] = arreglo[j];
@@ -594,6 +600,7 @@ public class Sistema {
     }
 
     //SHELL SORT
+    //ordena el arreglo por saltos que se reducen a la mitad
     public void shellSort(int criterio) {
         for (int salto = cont / 2; salto > 0; salto /= 2) {
             for (int i = salto; i < cont; i++) {
@@ -609,6 +616,7 @@ public class Sistema {
     }
 
     //QUICK SORT NO RECURSIVO
+    //ordena con una pila de rangos en lugar de recursividad
     public void quickSort(int criterio) {
         if (cont < 2) {
             return;
@@ -666,6 +674,7 @@ public class Sistema {
         return true;
     }
 
+    //divide el arreglo ordenado a la mitad hasta encontrar el folio o regresar -1
     public int buscarFolioBinaria(int folio) {
         int ini = 0;
         int fin = cont - 1;
@@ -701,6 +710,7 @@ public class Sistema {
         return res;
     }
 
+    //compara el nombre o el tipo segun el criterio sin importar mayusculas
     private boolean coincide(Solicitud oSol, int criterio, String dato) {
         if (criterio == 1) {
             return compararTexto(oSol.getNombre(), dato) == 0;
@@ -726,7 +736,7 @@ public class Sistema {
     }
 
     //MODULO 6
-    //Recursivos sobre el arreglo
+    //cuenta recursivamente las solicitudes con ese estado
     public int contarEstado(String estado, int i) {
         if (i == cont) {
             return 0;
@@ -736,7 +746,8 @@ public class Sistema {
         }
         return contarEstado(estado, i + 1);
     }
-
+    
+    //cuenta recursivamente las solicitudes con ese tipo de problema
     public int contarTipo(String tipo, int i) {
         if (i == cont) {
             return 0;
@@ -746,7 +757,8 @@ public class Sistema {
         }
         return contarTipo(tipo, i + 1);
     }
-
+    
+    //hace el texto de estadisticas generales y del arbol
     public String estadisticas() {
         return "ESTADISTICAS"
                 + "\nTotal registradas: " + this.cont
@@ -762,5 +774,4 @@ public class Sistema {
                 + "\nAltura del arbol: " + arbol.altura(arbol.getRoot())
                 + "\nNodos hoja: " + arbol.contarHojas(arbol.getRoot());
     }
-
 }

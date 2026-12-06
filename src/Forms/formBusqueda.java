@@ -50,7 +50,7 @@ public class formBusqueda extends javax.swing.JFrame {
         jTabResultados = new javax.swing.JTable();
         jButBuscar = new javax.swing.JButton();
         jButShell = new javax.swing.JButton();
-        jButQuicl = new javax.swing.JButton();
+        jButQuick = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMIRegresarMenu = new javax.swing.JMenuItem();
@@ -138,11 +138,11 @@ public class formBusqueda extends javax.swing.JFrame {
             }
         });
 
-        jButQuicl.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jButQuicl.setText("QUICK");
-        jButQuicl.addActionListener(new java.awt.event.ActionListener() {
+        jButQuick.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButQuick.setText("QUICK");
+        jButQuick.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButQuiclActionPerformed(evt);
+                jButQuickActionPerformed(evt);
             }
         });
 
@@ -166,7 +166,7 @@ public class formBusqueda extends javax.swing.JFrame {
                                 .addGap(99, 99, 99))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButQuicl, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButQuick, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jButShell, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -196,7 +196,7 @@ public class formBusqueda extends javax.swing.JFrame {
                     .addComponent(jLabel5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButQuicl)
+                    .addComponent(jButQuick)
                     .addComponent(jButBuscar))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -269,6 +269,7 @@ public class formBusqueda extends javax.swing.JFrame {
     }//GEN-LAST:event_jMIRegresarMenuActionPerformed
 
     private void jButBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarActionPerformed
+        ///busca por folio nombre o tipo segun lo que el usuario elija
         try {
             if (oFM.oSis.getCont() == 0) {
                 JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
@@ -284,7 +285,7 @@ public class formBusqueda extends javax.swing.JFrame {
             Solicitud[] res;
 
             if (opc == 0 || opc == 1) {
-                //los folios son enteros, si no salta NumberFormatException
+                //los folios son enteros si no salta NumberFormatException
                 int folio = Integer.parseInt(dato);
                 int pos;
 
@@ -307,7 +308,7 @@ public class formBusqueda extends javax.swing.JFrame {
                     res[0] = oFM.oSis.obtenerSolicitud(folio);
                 }
             } else {
-                //opc 2 = nombre (criterio 1), opc 3 = tipo (criterio 2)
+                //opc 2 = nombre opc 3 = tipo 
                 res = oFM.oSis.buscarTextoSecuencial(opc - 1, dato);
             }
 
@@ -334,7 +335,7 @@ public class formBusqueda extends javax.swing.JFrame {
                 + this.jCBOrdenarPor.getSelectedItem());
     }//GEN-LAST:event_jButShellActionPerformed
 
-    private void jButQuiclActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuiclActionPerformed
+    private void jButQuickActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuickActionPerformed
         if (oFM.oSis.getCont() < 2) {
             JOptionPane.showMessageDialog(rootPane, "Se necesitan al menos 2 solicitudes para ordenar");
             return;
@@ -343,7 +344,7 @@ public class formBusqueda extends javax.swing.JFrame {
         oFM.oSis.mostrarTabla(this.jTabResultados);
         JOptionPane.showMessageDialog(rootPane, "Ordenado con Quick Sort por "
                 + this.jCBOrdenarPor.getSelectedItem());
-    }//GEN-LAST:event_jButQuiclActionPerformed
+    }//GEN-LAST:event_jButQuickActionPerformed
 
     /**
      * @param args the command line arguments
@@ -373,7 +374,7 @@ public class formBusqueda extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButBuscar;
     private javax.swing.JButton jButLimpiar;
-    private javax.swing.JButton jButQuicl;
+    private javax.swing.JButton jButQuick;
     private javax.swing.JButton jButShell;
     private javax.swing.JComboBox<String> jCBBuscarPor;
     private javax.swing.JComboBox<String> jCBOrdenarPor;

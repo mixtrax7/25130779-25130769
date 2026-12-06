@@ -324,6 +324,7 @@ public class formCola extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInsertarActionPerformed
+        //valida la seleccion y mete la solicitud a la cola
         try {
             int pos = this.jCBFolio.getSelectedIndex();
             if (pos <= 0) {
@@ -345,6 +346,7 @@ public class formCola extends javax.swing.JFrame {
     }//GEN-LAST:event_jButInsertarActionPerformed
 
     private void jButAtenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAtenderActionPerformed
+        //saca el frente de la cola y lo muestra
         try {
             Solicitud oSol = oFM.oSis.atenderCola();
             if (oSol != null) {
@@ -383,6 +385,7 @@ public class formCola extends javax.swing.JFrame {
     }//GEN-LAST:event_jMISP2ActionPerformed
 
     private void jButSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSiguienteActionPerformed
+        //muestra el frente de la cola sin sacarlo
         try {
             Solicitud oSol = oFM.oSis.siguienteCola();
             if (oSol != null) {

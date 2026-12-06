@@ -35,7 +35,8 @@ public class Graph {
     public String getName(int pos) {
         return names[pos];
     }
-
+    
+    //dice si hay arista entre dos vertices
     public boolean hasEdge(int a, int b) {
         return matrix[a][b] == 1;
     }
@@ -48,7 +49,8 @@ public class Graph {
     public boolean isFull() {
         return count == MAX;
     }
-
+    
+    //regresa la posicion del vertice con ese nombre o -1 si no existe
     public int indexOf(String name) {
         for (int i = 0; i < count; i++) {
             if (names[i].equals(name)) {
@@ -57,7 +59,8 @@ public class Graph {
         }
         return -1;
     }
-
+    
+    //valida nombre espacio y que no se repita y agrega el vertice
     public boolean addVertex(String name) {
         if (name == null || name.equals("")) {
             JOptionPane.showMessageDialog(null, "Escribe el nombre del equipo o departamento");
@@ -74,7 +77,8 @@ public class Graph {
         names[count++] = name;
         return true;
     }
-
+    
+    //valida los vertices y crea la arista en ambos sentidos
     public boolean connect(int a, int b) {
         if (a < 0 || b < 0 || a >= count || b >= count) {
             JOptionPane.showMessageDialog(null, "Selecciona dos vertices validos");
@@ -176,7 +180,8 @@ public class Graph {
         }
         return res;
     }
-
+    
+    //llena el combo con los nombres de los vertices 
     public void fillCombo(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
 

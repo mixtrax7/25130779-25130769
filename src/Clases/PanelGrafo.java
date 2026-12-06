@@ -41,6 +41,7 @@ public class PanelGrafo extends javax.swing.JPanel {
     }
 
     @Override
+    //dibuja las aristas y los vertices los visitados cambian de color
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;

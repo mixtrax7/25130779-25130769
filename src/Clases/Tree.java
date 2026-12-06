@@ -210,7 +210,7 @@ public class Tree<T> {
         }
     }
 
-    //recorridos que regresan texto para el jtextarea
+    //regresa los folios en inorden como texto
     public String inordenTexto(NodeTree root, String res) {
         if (root == null) {
             return res;
@@ -219,7 +219,8 @@ public class Tree<T> {
         res += root.getData() + " ";
         return inordenTexto(root.getRight(), res);
     }
-
+    
+    //regresa los folios en preorden como texto
     public String preordenTexto(NodeTree root, String res) {
         if (root == null) {
             return res;
@@ -228,7 +229,8 @@ public class Tree<T> {
         res = preordenTexto(root.getLeft(), res);
         return preordenTexto(root.getRight(), res);
     }
-
+    
+    //regresa los folios en posorden como texto
     public String posordenTexto(NodeTree root, String res) {
         if (root == null) {
             return res;
@@ -238,7 +240,7 @@ public class Tree<T> {
         return res + root.getData() + " ";
     }
 
-    //Recursivos adicionales para las estadísticas del arbol
+    //regresa la altura del arbol de forma recursiva
     public int altura(NodeTree root) {
         if (root == null) {
             return 0;
@@ -251,7 +253,8 @@ public class Tree<T> {
             return der + 1;
         }
     }
-
+    
+    //cuenta recursivamente los nodos sin hijos
     public int contarHojas(NodeTree root) {
         if (root == null) {
             return 0;

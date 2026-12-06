@@ -99,7 +99,7 @@
                               </Group>
                               <Group type="102" alignment="1" attributes="0">
                                   <Group type="103" groupAlignment="1" attributes="0">
-                                      <Component id="jButQuicl" min="-2" pref="125" max="-2" attributes="0"/>
+                                      <Component id="jButQuick" min="-2" pref="125" max="-2" attributes="0"/>
                                       <Component id="jButShell" min="-2" pref="125" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -141,7 +141,7 @@
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jButQuicl" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jButQuick" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jButBuscar" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -339,7 +339,7 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButShellActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="jButQuicl">
+        <Component class="javax.swing.JButton" name="jButQuick">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Swis721 BT" size="12" style="1"/>
@@ -347,7 +347,7 @@
             <Property name="text" type="java.lang.String" value="QUICK"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButQuiclActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButQuickActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

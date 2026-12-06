@@ -38,7 +38,6 @@ public class formGrafo extends javax.swing.JFrame {
         jPanelGrafo.setLayout(new java.awt.BorderLayout());
         jPanelGrafo.add(oPanel, java.awt.BorderLayout.CENTER);
 
-
         oGrafo.loadTestData();
         actualizar();
     }
@@ -50,7 +49,7 @@ public class formGrafo extends javax.swing.JFrame {
         oPanel.repaint();
     }
 
-    //convierte el recorrido a texto: A -> B -> C
+    //convierte el recorrido a texto
     private String ordenATexto(int[] orden) {
         String res = "";
         for (int i = 0; i < orden.length; i++) {
@@ -298,6 +297,7 @@ public class formGrafo extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButBuscarGrafoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarGrafoActionPerformed
+        //dice si hay camino entre los dos vertices elegidos
         try {
             int a = this.jCBV1.getSelectedIndex() - 1;
             int b = this.jCBV2.getSelectedIndex() - 1;
@@ -318,6 +318,7 @@ public class formGrafo extends javax.swing.JFrame {
     }//GEN-LAST:event_jButBuscarGrafoActionPerformed
 
     private void jButBFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBFSActionPerformed
+        //ejecuta BFS desde el vertice de origen y muestra el orden
         try {
             int inicio = this.jCBV1.getSelectedIndex() - 1;
 
@@ -357,7 +358,7 @@ public class formGrafo extends javax.swing.JFrame {
     }//GEN-LAST:event_jMISP7ActionPerformed
 
     private void jButAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAgregarActionPerformed
-
+        //agrega el vertice con el nombre
         try {
             if (oGrafo.addVertex(this.jTFNombreGrafo.getText())) {
                 this.jTFNombreGrafo.setText("");
@@ -370,6 +371,7 @@ public class formGrafo extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAgregarActionPerformed
 
     private void jButConectarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConectarActionPerformed
+        //conecta los dos vertices elegidos en los combos
         try {
             int a = this.jCBV1.getSelectedIndex() - 1;
             int b = this.jCBV2.getSelectedIndex() - 1;
@@ -386,6 +388,7 @@ public class formGrafo extends javax.swing.JFrame {
     }//GEN-LAST:event_jButConectarActionPerformed
 
     private void jButDFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDFSActionPerformed
+        //ejecuta DFS desde el vertice de origen y muestra el orden
         try {
             int inicio = this.jCBV1.getSelectedIndex() - 1;
 

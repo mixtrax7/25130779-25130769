@@ -110,7 +110,8 @@ public class Solicitud {
     public void setEnCola(boolean enCola) {
         this.enCola = enCola;
     }
-
+    
+    //regresa 1 2 o 3 segun la prioridad para comparar en la cola
     public int nivel() {
         if (this.prioridad.equalsIgnoreCase("Alta")) {
             return 1;
@@ -141,6 +142,7 @@ public class Solicitud {
     }
 
     @Override
+    //regresa todos los datos de la solicitud en texto
     public String toString() {
         return "Folio: " + this.folio
                 + " \nNombre: " + this.nombre
