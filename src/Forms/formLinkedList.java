@@ -33,6 +33,7 @@ public class formLinkedList extends javax.swing.JFrame {
         oFM.oSis.llenarComboPorEstado(this.jCBEnAtencion, "En atención");
         oFM.oSis.mostrarLista(this.jTabLista);
         oFM.oSis.mostrarResueltas(this.jTabResueltas);
+        
     }
 
     /**
@@ -126,6 +127,11 @@ public class formLinkedList extends javax.swing.JFrame {
         jCBEnAtencion.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBEnAtencion.setMaximumRowCount(10);
         jCBEnAtencion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBEnAtencion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCBEnAtencionActionPerformed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 51));
@@ -162,6 +168,11 @@ public class formLinkedList extends javax.swing.JFrame {
         jCBPendientes.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBPendientes.setMaximumRowCount(10);
         jCBPendientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBPendientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCBPendientesActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -314,6 +325,14 @@ public class formLinkedList extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelve a intentar");
         }
     }//GEN-LAST:event_jButResolverActionPerformed
+
+    private void jCBPendientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBPendientesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBPendientesActionPerformed
+
+    private void jCBEnAtencionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBEnAtencionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBEnAtencionActionPerformed
 
     /**
      * @param args the command line arguments

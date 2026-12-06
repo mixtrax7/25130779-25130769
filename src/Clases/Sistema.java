@@ -50,7 +50,7 @@ public class Sistema {
 
         this.cargarDatosPrueba();
     }
-    
+
     //getter
     public int getCont() {
         return cont;
@@ -153,7 +153,7 @@ public class Sistema {
     //llena el combo con las solicitudes pendientes que aun no estan en la cola
     public void cargarComboPendientes(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
-        //deja solo el indice 0 
+        
         while (oJCB.getItemCount() > 1) {
             oJCB.removeItemAt(1);
         }
@@ -289,7 +289,11 @@ public class Sistema {
 
     //llena el combo con folio nombre de las solicitudes de ese estado
     public void llenarComboPorEstado(JComboBox oJCB, String estado) {
-        DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
+        DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
+
+        while (oModelo.getSize() > 1) {
+            oModelo.removeElementAt(1);
+        }
 
         for (int i = 0; i < cont; i++) {
             if (arreglo[i].getEstado().equals(estado) && !arreglo[i].isEnCola()) {
@@ -440,7 +444,7 @@ public class Sistema {
     //MODULO 4 HISTORIAL DE OPERACIONES
     //llena el combo con folio - nombre de todas las solicitudes del arreglo
     public void llenarComboFolios(JComboBox oJCB) {
-        DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
+        DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
 
         while (oModelo.getSize() > 1) {
             oModelo.removeElementAt(1);
