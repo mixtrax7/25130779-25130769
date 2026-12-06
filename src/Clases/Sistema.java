@@ -508,7 +508,7 @@ public class Sistema {
     public void llenarComboFolios(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
 
-        oModelo.addElement("---------");
+        oModelo.addElement("Seleccione aquí");
         for (int i = 0; i < cont; i++) {
             oModelo.addElement(arreglo[i].getFolio() + " - " + arreglo[i].getNombre());
         }
@@ -517,18 +517,18 @@ public class Sistema {
 
     //tipo es el getSelectedIndex() del combo de operaciones 1 registro 2 inicio 3 resolucion
     //posFolio es el getSelectedIndex() del combo de folios
-    public boolean apilarManual(int tipo, int posFolio) {
+    public String apilarManual(int tipo, int posFolio) {
         if (tipo <= 0) {
             JOptionPane.showMessageDialog(null, "Selecciona el tipo de operacion");
-            return false;
+            return null;
         }
         if (posFolio <= 0) {
             JOptionPane.showMessageDialog(null, "Selecciona una solicitud");
-            return false;
+            return null;
         }
         if (pilaOperaciones.isFull()) {
             JOptionPane.showMessageDialog(null, "La pila esta llena, desapila una operacion primero");
-            return false;
+            return null;
         }
 
         //el item 1 del combo es la posicion 0 del arreglo 
@@ -544,20 +544,17 @@ public class Sistema {
         }
 
         pilaOperaciones.push(operacion);
-        JOptionPane.showMessageDialog(null, "Operacion apilada: " + operacion);
-        return true;
+        pilaOperaciones.push(operacion);
+        return operacion;
     }
 
     //saca el tope de la pila, solo se quita del historial, los datos de las solicitudes no cambian
-    public boolean desapilarOperacion() {
+    public String desapilarOperacion() {
         if (pilaOperaciones.isEmpty()) {
             JOptionPane.showMessageDialog(null, "La pila esta vacia, no hay operaciones por recuperar");
-            return false;
+            return null;
         }
-        String operacion = pilaOperaciones.pop();
-        JOptionPane.showMessageDialog(null, "Operacion recuperada: " + operacion
-                + "\nSolo se quito del historial, los datos del sistema no cambian");
-        return true;
+        return pilaOperaciones.pop();
     }
 
     //muestra el tope sin sacarlo

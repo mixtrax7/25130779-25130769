@@ -84,9 +84,9 @@
                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                       <Group type="102" attributes="0">
-                          <Component id="jBApilar" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButApilar" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                          <Component id="jBDesapilar" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButDesapilar" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="jBConsultarTope" min="-2" max="-2" attributes="0"/>
                       </Group>
@@ -142,8 +142,8 @@
                           <Component id="jScrollPane2" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jBApilar" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jBDesapilar" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jButApilar" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jButDesapilar" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jBConsultarTope" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -165,7 +165,7 @@
             <Property name="text" type="java.lang.String" value="HISTORIAL (DE LAS M&#xc1;S RECIENTE A LA M&#xc1;S ANTIGUA):"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="jBApilar">
+        <Component class="javax.swing.JButton" name="jButApilar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Swis721 BT" size="12" style="1"/>
@@ -173,10 +173,10 @@
             <Property name="text" type="java.lang.String" value="APILAR"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBApilarActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButApilarActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="jBDesapilar">
+        <Component class="javax.swing.JButton" name="jButDesapilar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Swis721 BT" size="12" style="1"/>
@@ -184,7 +184,7 @@
             <Property name="text" type="java.lang.String" value="DESAPILAR"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBDesapilarActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButDesapilarActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JTextField" name="jTFTope">

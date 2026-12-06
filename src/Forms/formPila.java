@@ -5,8 +5,6 @@
 package Forms;
 // 4TO FORM
 
-import Clases.Sistema;
-import Clases.Solicitud;
 import javax.swing.JOptionPane;
 
 /**
@@ -21,7 +19,7 @@ public class formPila extends javax.swing.JFrame {
     public FormMenu oFM;
 
     /**
-     * Creates new form formRegistro
+     * Creates new form formPila
      */
     public formPila(FormMenu oFM) {
         initComponents();
@@ -29,16 +27,18 @@ public class formPila extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         this.setResizable(false);
     }
-    
-  //vuelve a llenar el combo de folios y redibuja la pila
+
+    //vuelve a llenar el combo de folios y redibuja la pila
     private void actualizar() {
         //el combo solo se vuelve a llenar si cambio el numero de solicitudes, para no perder lo que ya eligio
-        if (this.jCBFolio.getItemCount() != oFM.oSis.getCont() + 1) {
-            oFM.oSis.llenarComboFolios(this.jCBFolio);
+        int pos = this.jCBFolio.getSelectedIndex();
+        oFM.oSis.llenarComboFolios(this.jCBFolio);
+        if (pos > 0 && pos < this.jCBFolio.getItemCount()) {
+            this.jCBFolio.setSelectedIndex(pos);
         }
         oFM.oSis.mostrarPila(this.jTPila, this.jTAHistorial, this.jTFTope);
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -50,8 +50,8 @@ public class formPila extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jBApilar = new javax.swing.JButton();
-        jBDesapilar = new javax.swing.JButton();
+        jButApilar = new javax.swing.JButton();
+        jButDesapilar = new javax.swing.JButton();
         jTFTope = new javax.swing.JTextField();
         jBConsultarTope = new javax.swing.JButton();
         jCBOperacion = new javax.swing.JComboBox<>();
@@ -81,19 +81,19 @@ public class formPila extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(0, 0, 51));
         jLabel6.setText("HISTORIAL (DE LAS MÁS RECIENTE A LA MÁS ANTIGUA):");
 
-        jBApilar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jBApilar.setText("APILAR");
-        jBApilar.addActionListener(new java.awt.event.ActionListener() {
+        jButApilar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButApilar.setText("APILAR");
+        jButApilar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBApilarActionPerformed(evt);
+                jButApilarActionPerformed(evt);
             }
         });
 
-        jBDesapilar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
-        jBDesapilar.setText("DESAPILAR");
-        jBDesapilar.addActionListener(new java.awt.event.ActionListener() {
+        jButDesapilar.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
+        jButDesapilar.setText("DESAPILAR");
+        jButDesapilar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBDesapilarActionPerformed(evt);
+                jButDesapilarActionPerformed(evt);
             }
         });
 
@@ -161,9 +161,9 @@ public class formPila extends javax.swing.JFrame {
                 .addGap(20, 20, 20)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jBApilar)
+                        .addComponent(jButApilar)
                         .addGap(30, 30, 30)
-                        .addComponent(jBDesapilar)
+                        .addComponent(jButDesapilar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jBConsultarTope))
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -208,8 +208,8 @@ public class formPila extends javax.swing.JFrame {
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jBApilar)
-                            .addComponent(jBDesapilar)
+                            .addComponent(jButApilar)
+                            .addComponent(jButDesapilar)
                             .addComponent(jBConsultarTope))))
                 .addGap(40, 40, 40))
         );
@@ -253,21 +253,32 @@ public class formPila extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jBApilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBApilarActionPerformed
+    private void jButApilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButApilarActionPerformed
         //apilarManual valida los combos y que la pila no este llena
-        if (oFM.oSis.apilarManual(this.jCBOperacion.getSelectedIndex(), this.jCBFolio.getSelectedIndex())) {
-            this.jCBOperacion.setSelectedIndex(0);
-            this.jCBFolio.setSelectedIndex(0);
-            this.actualizar();
+        try {
+            String operacion = oFM.oSis.apilarManual(this.jCBOperacion.getSelectedIndex(), this.jCBFolio.getSelectedIndex());
+            if (operacion != null) {
+                this.jCBOperacion.setSelectedIndex(0);
+                this.jCBFolio.setSelectedIndex(0);
+                this.actualizar();   // primero se redibuja la pila
+                JOptionPane.showMessageDialog(rootPane, "Operacion apilada: " + operacion);
+            }
+        } catch (ArrayIndexOutOfBoundsException e) {
+            JOptionPane.showMessageDialog(rootPane, "La solicitud seleccionada ya no existe, actualiza la lista");
+        } catch (NullPointerException e) {
+            JOptionPane.showMessageDialog(rootPane, "No hay solicitudes registradas");
         }
-    }//GEN-LAST:event_jBApilarActionPerformed
+    }//GEN-LAST:event_jButApilarActionPerformed
 
-    private void jBDesapilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDesapilarActionPerformed
-                          //este metodo avisa si la pila esta vacia
-        if (oFM.oSis.desapilarOperacion()) {
-            this.actualizar();
+    private void jButDesapilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDesapilarActionPerformed
+        //este metodo avisa si la pila esta vacia
+        String operacion = oFM.oSis.desapilarOperacion();
+        if (operacion != null) {
+            this.actualizar();   // primero desaparece el tope en la tabla
+            JOptionPane.showMessageDialog(rootPane, "Operacion recuperada: " + operacion
+                    + "\nSolo se quito del historial, los datos del sistema no cambian");
         }
-    }//GEN-LAST:event_jBDesapilarActionPerformed
+    }//GEN-LAST:event_jButDesapilarActionPerformed
 
     private void jBConsultarTopeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultarTopeActionPerformed
         //consultarTope solo muestra el tope, no lo saca
@@ -275,7 +286,7 @@ public class formPila extends javax.swing.JFrame {
     }//GEN-LAST:event_jBConsultarTopeActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-           this.actualizar();
+        this.actualizar();
     }//GEN-LAST:event_formWindowActivated
 
     private void jMIRM4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM4ActionPerformed
@@ -315,9 +326,9 @@ public class formPila extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jBApilar;
     private javax.swing.JButton jBConsultarTope;
-    private javax.swing.JButton jBDesapilar;
+    private javax.swing.JButton jButApilar;
+    private javax.swing.JButton jButDesapilar;
     private javax.swing.JComboBox<String> jCBFolio;
     private javax.swing.JComboBox<String> jCBOperacion;
     private javax.swing.JLabel jLabel1;

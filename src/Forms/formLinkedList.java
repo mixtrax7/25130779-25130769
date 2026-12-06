@@ -86,7 +86,6 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
 
-        jTASolucion.setEditable(false);
         jTASolucion.setColumns(20);
         jTASolucion.setRows(5);
         jScrollPane2.setViewportView(jTASolucion);
@@ -163,7 +162,6 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
 
-        jCBPendientes.setEditable(true);
         jCBPendientes.setFont(new java.awt.Font("Swis721 BT", 0, 12)); // NOI18N
         jCBPendientes.setMaximumRowCount(10);
         jCBPendientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
