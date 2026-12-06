@@ -523,13 +523,13 @@ public class Sistema {
         DefaultTableModel oModelo = (DefaultTableModel) tabla.getModel();
         int total = pilaOperaciones.getTop() + 1;
         oModelo.setRowCount(total);
-        area.setText("");
         tfTope.setText("Pila vacia");
 
         Stack<String> aux = new Stack(total);
         int i = 0;
 
         //pop saca primero el tope, o sea de la mas reciente a la mas antigua
+        String texto = "";
         while (!pilaOperaciones.isEmpty()) {
             String operacion = pilaOperaciones.pop();
 
@@ -540,12 +540,12 @@ public class Sistema {
                 oModelo.setValueAt("", i, 0);
             }
             oModelo.setValueAt(operacion, i, 1);
-            area.append((i + 1) + ". " + operacion + "\n");
+            texto += ((i + 1) + ". " + operacion + "\n");
 
             aux.push(operacion);
             i++;
         }
-
+        area.setText(texto);
         //la auxiliar tiene la mas antigua arriba, al regresarlas queda el mismo orden de antes
         while (!aux.isEmpty()) {
             pilaOperaciones.push(aux.pop());
@@ -553,7 +553,7 @@ public class Sistema {
     }
 
     // MODULO 5: ORDENAMIENTO Y BUSQUEDA 
-    //criterio: 0 = folio, 1 = nombre, 2 = prioridad
+    //criterio: 0 = folio 1 = nombre, 2 = prioridad
     private int comparar(Solicitud a, Solicitud b, int criterio) {
         if (criterio == 0) {
             return a.getFolio() - b.getFolio();

@@ -7,14 +7,12 @@ package Forms;
 
 import javax.swing.JOptionPane;
 
-
-
 /**
  *
  * @author Alee
  */
-//ANDRE BALAREZO RODRIGUEZ
-//MONICA ALEJANDRA BETANCOURT JIMENEZ
+//ANDRE BALAREZO RODRIGUEZ 
+//MONICA ALEJANDRA BETANCOURT JIMENEZ 
 public class formLinkedList extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formLinkedList.class.getName());
@@ -30,13 +28,12 @@ public class formLinkedList extends javax.swing.JFrame {
         this.setResizable(false);
     }
 
-     private void actualizar() {
+    private void actualizar() {
         oFM.oSis.llenarComboPorEstado(this.jCBPendientes, "Pendiente");
         oFM.oSis.llenarComboPorEstado(this.jCBEnAtencion, "En atención");
         oFM.oSis.mostrarLista(this.jTabLista);
         oFM.oSis.mostrarResueltas(this.jTabResueltas);
     }
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -277,32 +274,44 @@ public class formLinkedList extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowActivated
 
     private void jMIRM3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRM3ActionPerformed
-         this.dispose();
+        this.dispose();
     }//GEN-LAST:event_jMIRM3ActionPerformed
 
     private void jMISP3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISP3ActionPerformed
-       if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro que desea salir del programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
             System.exit(0);
         }
     }//GEN-LAST:event_jMISP3ActionPerformed
 
     private void jButRecorrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRecorrerActionPerformed
-        //cada clic avanza un nodo y muestra su solucion en el JTextArea
-        oFM.oSis.recorrerLista(this.jTabLista, this.jTASolucion);
+        try {
+            //cada clic avanza un nodo y muestra su solucion en el JTextArea
+            oFM.oSis.recorrerLista(this.jTabLista, this.jTASolucion);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error al recorrer la lista");
+        }
     }//GEN-LAST:event_jButRecorrerActionPerformed
 
     private void jButIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButIniciarActionPerformed
-         //iniciarAtencion valida el combo y muestra el mensaje de confirmacion
-        if (oFM.oSis.iniciarAtencion(this.jCBPendientes.getSelectedIndex())) {
-            this.actualizar();
+        try {
+            //iniciarAtencion valida el combo y muestra el mensaje de confirmacion
+            if (oFM.oSis.iniciarAtencion(this.jCBPendientes.getSelectedIndex())) {
+                this.actualizar();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelve a intentar");
         }
     }//GEN-LAST:event_jButIniciarActionPerformed
 
     private void jButResolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButResolverActionPerformed
-         //resolverSolicitud valida el combo y que la solucion no este vacia
-        if (oFM.oSis.resolverSolicitud(this.jCBEnAtencion.getSelectedIndex(), this.jTASolucion.getText())) {
-            this.jTASolucion.setText("");
-            this.actualizar();
+        try {
+            //resolverSolicitud valida el combo y que la solucion no este vacia
+            if (oFM.oSis.resolverSolicitud(this.jCBEnAtencion.getSelectedIndex(), this.jTASolucion.getText())) {
+                this.jTASolucion.setText("");
+                this.actualizar();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Ocurrio un error, vuelve a intentar");
         }
     }//GEN-LAST:event_jButResolverActionPerformed
 

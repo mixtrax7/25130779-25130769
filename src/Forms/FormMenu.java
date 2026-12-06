@@ -11,8 +11,8 @@ import javax.swing.JOptionPane;
  *
  * @author Andre
  */
-//ANDRE BALAREZO RODRIGUEZ
-//MONICA ALEJANDRA BETANCOURT JIMENEZ
+//ANDRE BALAREZO RODRIGUEZ - 25130779
+//MONICA ALEJANDRA BETANCOURT JIMENEZ - 25130769
 public class FormMenu extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMenu.class.getName());
