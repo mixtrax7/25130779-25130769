@@ -35,7 +35,7 @@ public class FormMenu extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
-        //primero se crea el sistema, porque los forms lo usan
+        //primero se crea el sistema porque los forms lo usan
         this.oSis = new Sistema();
         frmRgst = new formArray(this);
         frmCol = new formCola(this);
@@ -144,8 +144,8 @@ public class FormMenu extends javax.swing.JFrame {
             //toma el dato que seleccionó el ususario en el combo box
             String opc = (String) this.jCBMenu.getSelectedItem();
 
-            //evalua cual fue la opcion del usuario para abrir su respectivo formulario
-            //si no seleccionó nada y lo dejo en la opcion de ejemplo, le pide que seleccione una
+            //evalua la opcion del usuario para abrir el formulario
+            //si no seleccion nada le pide que seleccione una
             switch (opc) {
                 case "Registro de solicitudes":
                     frmRgst.setVisible(true);
@@ -186,7 +186,7 @@ public class FormMenu extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
-            // si algo llega a fallar salta la excepcion
+            //falla algo sale la excepcion
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(rootPane, "Ocurrió un error, vuelvalo a intentar\n" + ex.getMessage());
         }

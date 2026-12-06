@@ -276,7 +276,7 @@ public class formPila extends javax.swing.JFrame {
     }//GEN-LAST:event_jButApilarActionPerformed
 
     private void jButDesapilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDesapilarActionPerformed
-        //este metodo avisa si la pila esta vacia
+        //avisa si la pila esta vacia
         String operacion = oFM.oSis.desapilarOperacion();
         if (operacion != null) {
             this.actualizar();   // primero desaparece el tope en la tabla

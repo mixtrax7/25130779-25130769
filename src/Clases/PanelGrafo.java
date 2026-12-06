@@ -15,7 +15,8 @@ import java.awt.Graphics2D;
 public class PanelGrafo extends javax.swing.JPanel {
 
     private Graph oGrafo;
-    private int[] recorrido; //orden de visita del ultimo DFS/BFS
+    //orden de visita del ultimo DFS/BFS
+    private int[] recorrido;
 
     public PanelGrafo(Graph oGrafo) {
         this.oGrafo = oGrafo;
@@ -27,7 +28,7 @@ public class PanelGrafo extends javax.swing.JPanel {
         this.repaint();
     }
 
-    //regresa en que lugar fue visitado el vertice (-1 si no fue visitado)
+    //regresa en que lugar fue visitado el vertice -1 si no fue visitado
     private int posicionVisita(int v) {
         if (recorrido != null) {
             for (int i = 0; i < recorrido.length; i++) {
@@ -79,11 +80,14 @@ public class PanelGrafo extends javax.swing.JPanel {
             int pos = posicionVisita(i);
 
             if (pos == 0) {
-                g2.setColor(Color.ORANGE);                //origen del recorrido
+                //origen del recorrido
+                g2.setColor(Color.ORANGE);
             } else if (pos > 0) {
-                g2.setColor(new Color(144, 238, 144));    //visitado
+                //visitado
+                g2.setColor(new Color(144, 238, 144));
             } else {
-                g2.setColor(new Color(173, 216, 230));    //sin visitar
+                //sin visitar
+                g2.setColor(new Color(173, 216, 230));
             }
             g2.fillOval(x[i] - 20, y[i] - 20, 40, 40);
 
@@ -92,7 +96,8 @@ public class PanelGrafo extends javax.swing.JPanel {
             g2.drawString(oGrafo.getName(i), x[i] - 25, y[i] + 35);
 
             if (pos >= 0) {
-                g2.drawString((pos + 1) + "", x[i] - 4, y[i] + 5); //numero de orden de visita
+                //numero de orden de visita
+                g2.drawString((pos + 1) + "", x[i] - 4, y[i] + 5);
             }
         }
     }
