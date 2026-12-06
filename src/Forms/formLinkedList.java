@@ -109,6 +109,11 @@ public class formLinkedList extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(jTabResueltas);
+        if (jTabResueltas.getColumnModel().getColumnCount() > 0) {
+            jTabResueltas.getColumnModel().getColumn(1).setMinWidth(135);
+            jTabResueltas.getColumnModel().getColumn(1).setPreferredWidth(135);
+            jTabResueltas.getColumnModel().getColumn(1).setMaxWidth(135);
+        }
 
         jTabLista.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

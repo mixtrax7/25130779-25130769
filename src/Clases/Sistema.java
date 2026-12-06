@@ -139,21 +139,22 @@ public class Sistema {
 
     //datos de prueba con folios desordenados para probar los ordenamientos
     private void cargarDatosPrueba() {
-        this.registrar(new Solicitud(105, "Ana Lopez", "Contabilidad", "No enciende la computadora", "Hardware", "Alta", "01/12/2026"));
-        this.registrar(new Solicitud(102, "Luis Garcia", "Sistemas", "Error al abrir el sistema de nomina", "Software", "Media", "01/12/2026"));
-        this.registrar(new Solicitud(108, "Maria Ruiz", "Recursos Humanos", "Sin conexion a internet", "Red", "Alta", "02/12/2026"));
-        this.registrar(new Solicitud(101, "Carlos Perez", "Direccion", "Impresora no imprime", "Hardware", "Baja", "02/12/2026"));
-        this.registrar(new Solicitud(107, "Sofia Torres", "Ventas", "Instalar paquete de oficina", "Software", "Baja", "03/12/2026"));
-        this.registrar(new Solicitud(103, "Jorge Salas", "Sistemas", "Servidor muy lento", "Red", "Media", "03/12/2026"));
-        this.registrar(new Solicitud(106, "Elena Vega", "Contabilidad", "Pantalla parpadea", "Hardware", "Media", "04/12/2026"));
-        this.registrar(new Solicitud(104, "Pedro Mora", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "04/12/2026"));
+        this.registrar(new Solicitud(105, "Eladio Carrion", "Contabilidad", "No enciende la computadora", "Hardware", "Alta", "14/11/2026"));
+        this.registrar(new Solicitud(102, "Benito Martinez", "Sistemas", "Error al abrir el sistema de nomina", "Software", "Media", "10/03/2026"));
+        this.registrar(new Solicitud(108, "Alvaro Diaz", "Recursos Humanos", "Sin conexion a internet", "Red", "Alta", "25/07/2026"));
+        this.registrar(new Solicitud(101, "Brad Pitt", "Direccion", "Impresora no imprime", "Hardware", "Baja", "18/12/2026"));
+        this.registrar(new Solicitud(107, "Robert Pattinson", "Ventas", "Instalar paquete de oficina", "Software", "Baja", "13/05/2026"));
+        this.registrar(new Solicitud(103, "Ryan Gosling", "Sistemas", "Servidor muy lento", "Red", "Media", "12/11/2026"));
+        this.registrar(new Solicitud(106, "Old Xian", "Contabilidad", "Pantalla parpadea", "Hardware", "Media", "23/04/2026"));
+        this.registrar(new Solicitud(104, "Yuto Sano", "Ventas", "Solicitud de nuevo correo", "Otro", "Alta", "08/08/2026"));
+        this.registrar(new Solicitud(100, "Natori", "Sistemas", "Monitor sin senal", "Hardware", "Media", "31/01/2026"));
     }
 
     //MODULO 2
     //llena el combo con las solicitudes pendientes que aun no estan en la cola
     public void cargarComboPendientes(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();
-        
+
         while (oJCB.getItemCount() > 1) {
             oJCB.removeItemAt(1);
         }
