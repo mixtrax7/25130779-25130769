@@ -24,9 +24,7 @@ public class Sistema {
     private int cont;
 
     //modulo 2 
-    private Queue<Solicitud> colaAlta;
-    private Queue<Solicitud> colaMedia;
-    private Queue<Solicitud> colaBaja;
+    private Queue<Solicitud> oCola;
 
     //modulo 3 
     private LinkedList<Solicitud> listaResueltas;
@@ -43,10 +41,7 @@ public class Sistema {
     public Sistema() {
         arreglo = new Solicitud[15];
         cont = 0;
-
-        colaAlta = new Queue(15);
-        colaMedia = new Queue(15);
-        colaBaja = new Queue(15);
+        oCola = new Queue(15);
         listaResueltas = new LinkedList();
         nodoRecorrido = null;
         posRecorrido = -1;
@@ -55,18 +50,10 @@ public class Sistema {
 
         this.cargarDatosPrueba();
     }
-
-    //getters y setters
+    
+    //getter
     public int getCont() {
         return cont;
-    }
-
-    public void setListaResueltas(LinkedList<Solicitud> listaResueltas) {
-        this.listaResueltas = listaResueltas;
-    }
-
-    public void setPilaOperaciones(Stack pilaOperaciones) {
-        this.pilaOperaciones = pilaOperaciones;
     }
 
     //METODOS
@@ -163,8 +150,6 @@ public class Sistema {
     }
 
     //MODULO 2
-    public Queue<Solicitud> oCola = new Queue(15);
-
     //llena el combo con las solicitudes pendientes que aun no estan en la cola
     public void cargarComboPendientes(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = (DefaultComboBoxModel) oJCB.getModel();

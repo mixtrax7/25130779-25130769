@@ -188,7 +188,7 @@ public class FormMenu extends javax.swing.JFrame {
             }
             // si algo llega a fallar salta la excepcion
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(rootPane, "Ocurrió un error, vuelvalo a intentar" + ex.getMessage());
+            JOptionPane.showMessageDialog(rootPane, "Ocurrió un error, vuelvalo a intentar\n" + ex.getMessage());
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
 

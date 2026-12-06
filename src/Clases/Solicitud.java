@@ -87,10 +87,6 @@ public class Solicitud {
         return fecha;
     }
 
-    public void setFecha(String fecha) {
-        this.fecha = fecha;
-    }
-
     public String getEstado() {
         return estado;
     }
