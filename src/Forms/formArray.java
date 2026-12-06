@@ -5,7 +5,6 @@
 package Forms;
 // 1ER FORM
 
-import Clases.Sistema;
 import Clases.Solicitud;
 import javax.swing.JOptionPane;
 

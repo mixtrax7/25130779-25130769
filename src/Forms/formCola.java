@@ -5,7 +5,6 @@
 package Forms;
 // 2DO FORM
 
-import Clases.Sistema;
 import Clases.Solicitud;
 import javax.swing.JOptionPane;
 

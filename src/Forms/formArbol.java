@@ -6,8 +6,6 @@ package Forms;
 // 6TO FORM
 
 import Clases.NodeTree;
-import Clases.Sistema;
-import Clases.Solicitud;
 import Clases.Tree;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
