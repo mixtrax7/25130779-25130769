@@ -100,7 +100,7 @@ public class formArray extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(152, 152, 214));
+        jPanel1.setBackground(new java.awt.Color(248, 189, 222));
 
         jLabel6.setFont(new java.awt.Font("Swis721 BT", 0, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 51));

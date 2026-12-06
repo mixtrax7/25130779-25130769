@@ -99,7 +99,7 @@ public class formGrafo extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(152, 152, 214));
+        jPanel1.setBackground(new java.awt.Color(248, 189, 222));
 
         jButBuscarGrafo.setFont(new java.awt.Font("Swis721 BT", 1, 12)); // NOI18N
         jButBuscarGrafo.setText("BUSCAR");
