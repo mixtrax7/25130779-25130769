@@ -79,7 +79,7 @@ public class Sistema {
 
     public boolean registrar(Solicitud oSol) {
         if (cont == arreglo.length) {
-            JOptionPane.showMessageDialog(null, "El arreglo esta lleno, no caben mas solicitudes");
+            JOptionPane.showMessageDialog(null, "No caben mas solicitudes");
             return false;
         }
         if (buscarPosFolio(oSol.getFolio()) != -1) {
