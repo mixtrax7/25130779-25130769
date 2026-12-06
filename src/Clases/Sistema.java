@@ -57,68 +57,16 @@ public class Sistema {
     }
 
     //getters y setters
-    public Solicitud[] getArreglo() {
-        return arreglo;
-    }
-
-    public void setArreglo(Solicitud[] arreglo) {
-        this.arreglo = arreglo;
-    }
-
     public int getCont() {
         return cont;
-    }
-
-    public void setCont(int cont) {
-        this.cont = cont;
-    }
-
-    public Queue<Solicitud> getColaAlta() {
-        return colaAlta;
-    }
-
-    public void setColaAlta(Queue<Solicitud> colaAlta) {
-        this.colaAlta = colaAlta;
-    }
-
-    public Queue<Solicitud> getColaMedia() {
-        return colaMedia;
-    }
-
-    public void setColaMedia(Queue<Solicitud> colaMedia) {
-        this.colaMedia = colaMedia;
-    }
-
-    public Queue<Solicitud> getColaBaja() {
-        return colaBaja;
-    }
-
-    public void setColaBaja(Queue<Solicitud> colaBaja) {
-        this.colaBaja = colaBaja;
-    }
-
-    public LinkedList<Solicitud> getListaResueltas() {
-        return listaResueltas;
     }
 
     public void setListaResueltas(LinkedList<Solicitud> listaResueltas) {
         this.listaResueltas = listaResueltas;
     }
 
-    public Stack getPilaOperaciones() {
-        return pilaOperaciones;
-    }
-
     public void setPilaOperaciones(Stack pilaOperaciones) {
         this.pilaOperaciones = pilaOperaciones;
-    }
-
-    public Tree<Integer> getArbol() {
-        return arbol;
-    }
-
-    public void setArbol(Tree<Integer> arbol) {
-        this.arbol = arbol;
     }
 
     //METODOS
