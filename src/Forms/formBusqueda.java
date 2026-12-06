@@ -300,7 +300,8 @@ public class formBusqueda extends javax.swing.JFrame {
                     }
                     pos = oFM.oSis.buscarFolioBinaria(folio);
                 }
-
+                
+                //si pos es -1 no se encontro el folio y en arreglo de resultados queda vacio
                 if (pos == -1) {
                     res = new Solicitud[0];
                 } else {
