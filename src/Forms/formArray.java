@@ -183,15 +183,25 @@ public class formArray extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        jTabSolicitudes.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         jTabSolicitudes.setShowGrid(true);
         jScrollPane1.setViewportView(jTabSolicitudes);
         if (jTabSolicitudes.getColumnModel().getColumnCount() > 0) {
+            jTabSolicitudes.getColumnModel().getColumn(0).setMinWidth(50);
+            jTabSolicitudes.getColumnModel().getColumn(0).setPreferredWidth(50);
+            jTabSolicitudes.getColumnModel().getColumn(0).setMaxWidth(50);
+            jTabSolicitudes.getColumnModel().getColumn(1).setMinWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(1).setPreferredWidth(150);
+            jTabSolicitudes.getColumnModel().getColumn(1).setMaxWidth(150);
             jTabSolicitudes.getColumnModel().getColumn(2).setMinWidth(200);
             jTabSolicitudes.getColumnModel().getColumn(2).setPreferredWidth(200);
             jTabSolicitudes.getColumnModel().getColumn(2).setMaxWidth(200);
             jTabSolicitudes.getColumnModel().getColumn(5).setMinWidth(120);
             jTabSolicitudes.getColumnModel().getColumn(5).setPreferredWidth(120);
             jTabSolicitudes.getColumnModel().getColumn(5).setMaxWidth(120);
+            jTabSolicitudes.getColumnModel().getColumn(6).setMinWidth(75);
+            jTabSolicitudes.getColumnModel().getColumn(6).setPreferredWidth(75);
+            jTabSolicitudes.getColumnModel().getColumn(6).setMaxWidth(75);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
