@@ -8,14 +8,12 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 
-
 /**
  *
  * @author Andre
  */
-
 public class Graph {
-    
+
     //atributos
     private final int MAX = 10;
     private String[] names;
@@ -181,8 +179,7 @@ public class Graph {
 
     public void fillCombo(JComboBox oJCB) {
         DefaultComboBoxModel oModelo = new DefaultComboBoxModel();
-
-        oModelo.addElement("---------");
+        oModelo.addElement("Seleccione aqui");
         for (int i = 0; i < count; i++) {
             oModelo.addElement(names[i]);
         }
@@ -208,5 +205,5 @@ public class Graph {
         connect(4, 5);
         connect(6, 7);
     }
-    
+
 }
