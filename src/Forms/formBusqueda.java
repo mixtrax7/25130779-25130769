@@ -12,8 +12,7 @@ import javax.swing.JOptionPane;
  *
  * @author Andre
  */
-//ANDRE BALAREZO RODRIGUEZ
-//MONICA ALEJANDRA BETANCOURT JIMENEZ
+
 public class formBusqueda extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formBusqueda.class.getName());

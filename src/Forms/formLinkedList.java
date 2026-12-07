@@ -11,8 +11,7 @@ import javax.swing.JOptionPane;
  *
  * @author Alee
  */
-//ANDRE BALAREZO RODRIGUEZ 
-//MONICA ALEJANDRA BETANCOURT JIMENEZ 
+
 public class formLinkedList extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formLinkedList.class.getName());
